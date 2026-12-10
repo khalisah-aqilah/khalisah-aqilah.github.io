@@ -1,279 +1,44 @@
-!-- ... existing code ... -->
-        /* Scroll Reveal Utility */
-        .reveal-on-scroll {
-            opacity: 0;
-            transform: translateY(22px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal-on-scroll.revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My SCST1133 E-Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Your Name</h1>
+    <p>SCST1133 Data Engineering Ecosystem</p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work">Selected Work</a>
+      <a href="#reflection">Reflection</a>
+    </nav>
+  </header>
 
-        /* Distinct Page / Deck View Switching */
-        .portfolio-page {
-            display: none;
-            opacity: 0;
-            transform: translateY(16px) scale(0.99);
-            transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .portfolio-page.page-active {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .portfolio-page.page-visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
-        .page-nav-btn.is-current {
-            background: linear-gradient(90deg, #2563EB, #7C3AED, #F59E0B);
-            color: #FFFFFF !important;
-            box-shadow: 0 8px 20px -6px rgba(124, 58, 237, 0.45);
-        }
+  <main>
+    <section id="about">
+      <h2>Professional Profile</h2>
+      <p>Write a short professional introduction here.</p>
+    </section>
 
-        /* Live Inline Edit Mode */
-<!-- ... existing code ... -->
-        /* Clean Print / PDF Export Stylesheet */
-        @media print {
-            #creative-backdrop, .no-print {
-                display: none !important;
-            }
-            body {
-                background: #FFFFFF !important;
-                color: #0F172A !important;
-            }
-            .portfolio-page {
-                display: block !important;
-                opacity: 1 !important;
-                transform: none !important;
-                min-height: auto !important;
-                padding-top: 1.25rem !important;
-                padding-bottom: 1.25rem !important;
-                page-break-after: always;
-                break-after: page;
-            }
-            .portfolio-page:last-of-type {
-                page-break-after: auto;
-                break-after: auto;
-            }
-            #home {
-                min-height: auto !important;
-                padding-top: 1rem !important;
-                padding-bottom: 1.5rem !important;
-            }
-<!-- ... existing code ... -->
-                <!-- Desktop Navigation -->
-                <nav class="hidden md:flex items-center space-x-2 lg:space-x-3 text-xs lg:text-sm font-semibold text-slate-700 dark:text-slate-300">
-                    <button type="button" data-page="0" onclick="goToPage(0)" class="page-nav-btn is-current px-3 py-1.5 rounded-xl transition-all">Cover</button>
-                    <button type="button" data-page="1" onclick="goToPage(1)" class="page-nav-btn px-3 py-1.5 rounded-xl hover:text-violetPrism-600 dark:hover:text-violetPrism-400 transition-all">About</button>
-                    <button type="button" data-page="2" onclick="goToPage(2)" class="page-nav-btn px-3 py-1.5 rounded-xl hover:text-coralAmber-600 dark:hover:text-amber-400 transition-all">Projects</button>
-                    <button type="button" data-page="3" onclick="goToPage(3)" class="page-nav-btn px-3 py-1.5 rounded-xl hover:text-emeraldTeal-600 dark:hover:text-emeraldTeal-400 transition-all">Skills</button>
-                    <button type="button" data-page="4" onclick="goToPage(4)" class="page-nav-btn px-3 py-1.5 rounded-xl hover:text-cobalt-600 dark:hover:text-cyanGlow-300 transition-all">Contact</button>
-                </nav>
+    <section id="work">
+      <h2>Selected Work</h2>
+      <article>
+        <h3>Design Thinking and Figma</h3>
+        <img src="images/project-screenshot.png"
+             alt="Screenshot of my Figma prototype">
+        <p>Explain the artifact and your contribution.</p>
+      </article>
+    </section>
 
-                <!-- Action Controls -->
-<!-- ... existing code ... -->
-        <!-- Mobile Menu Dropdown -->
-        <div id="mobileMenu" class="hidden md:hidden border-t border-indigo-200/60 dark:border-indigo-400/15 bg-white/95 dark:bg-cosmic-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1.5 shadow-2xl">
-            <button type="button" onclick="goToPage(0); closeMobileMenu();" class="mobile-nav-link w-full text-left block px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-50 dark:hover:bg-cosmic-850">1. Cover / Home</button>
-            <button type="button" onclick="goToPage(1); closeMobileMenu();" class="mobile-nav-link w-full text-left block px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-50 dark:hover:bg-cosmic-850">2. About &amp; Journey</button>
-            <button type="button" onclick="goToPage(2); closeMobileMenu();" class="mobile-nav-link w-full text-left block px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-50 dark:hover:bg-cosmic-850">3. Projects &amp; Leadership</button>
-            <button type="button" onclick="goToPage(3); closeMobileMenu();" class="mobile-nav-link w-full text-left block px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-50 dark:hover:bg-cosmic-850">4. Skills Constellation</button>
-            <button type="button" onclick="goToPage(4); closeMobileMenu();" class="mobile-nav-link w-full text-left block px-3.5 py-2 rounded-xl text-sm font-semibold hover:bg-indigo-50 dark:hover:bg-cosmic-850">5. Contact</button>
-            <div class="pt-3 border-t border-indigo-200/60 dark:border-indigo-400/15 flex gap-2">
-<!-- ... existing code ... -->
-    <main class="min-h-[calc(100vh-4rem)] flex flex-col justify-between">
-        <!-- =====================================================================
-             PAGE 1 OF 5 (COVER / HOME): PORTRAIT + NAME + DESCRIPTION
-        ====================================================================== -->
-        <section id="home" data-page-index="0" class="portfolio-page page-active page-visible relative min-h-[calc(100vh-8rem)] flex flex-col justify-center items-center py-6 sm:py-8 px-4 sm:px-6 lg:px-8">
-            <div class="max-w-4xl mx-auto w-full flex flex-col items-center text-center">
+    <section id="reflection">
+      <h2>Course Reflection</h2>
+      <p>Explain what you learned and what you would improve.</p>
+    </section>
+  </main>
 
-                <!-- Hidden File Input for Instant Photo Upload -->
-<!-- ... existing code ... -->
-                <!-- PRIMARY CTA BUTTONS -->
-                <div class="mt-7 sm:mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4 no-print">
-                    <button type="button" onclick="goToPage(2)" class="px-6 sm:px-7 py-3.5 rounded-2xl bg-gradient-to-r from-cobalt-600 via-violetPrism-600 to-coralAmber-500 hover:opacity-95 text-white font-bold text-sm sm:text-base shadow-xl shadow-violetPrism-600/25 transition-all hover:-translate-y-0.5 inline-flex items-center gap-2">
-                        <span>Explore My Work</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                    </button>
-
-                    <button type="button" onclick="document.getElementById('photoUploadInput').click()" class="px-5 sm:px-6 py-3.5 rounded-2xl glass-panel hover:border-cyanGlow-400 text-slate-900 dark:text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 inline-flex items-center gap-2">
-                        <i data-lucide="upload" class="w-4 h-4 text-cyanGlow-600 dark:text-cyanGlow-400"></i>
-                        <span>Upload Photo</span>
-                    </button>
-
-                    <button type="button" id="resetPhotoBtn" onclick="resetPortraitPhoto()" class="hidden px-4 py-3.5 rounded-2xl glass-panel hover:border-coralAmber-400 text-coralAmber-600 dark:text-coralAmber-400 font-semibold text-sm transition-all inline-flex items-center gap-1.5">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                        <span>Reset</span>
-                    </button>
-
-                    <button type="button" onclick="goToPage(4)" class="px-5 sm:px-6 py-3.5 rounded-2xl glass-panel hover:border-violetPrism-400 text-slate-900 dark:text-white font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 inline-flex items-center gap-2">
-                        <i data-lucide="send" class="w-4 h-4 text-violetPrism-600 dark:text-violetPrism-400"></i>
-                        <span>Get In Touch</span>
-                    </button>
-                </div>
-
-                <!-- Next Page Quick Cue -->
-                <button type="button" onclick="nextPage()" class="no-print mt-8 sm:mt-10 inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-xs font-mono font-semibold text-slate-600 dark:text-slate-300 hover:text-cyanGlow-600 dark:hover:text-cyanGlow-300 transition-colors group">
-                    <span>Next Page: About &amp; Journey</span>
-                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-cyanGlow-500 group-hover:translate-x-0.5 transition-transform"></i>
-                </button>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             PAGE 2 OF 5: ABOUT & ACADEMIC JOURNEY (MULTI-COLOR ACCENTS)
-        ====================================================================== -->
-        <section id="about" data-page-index="1" class="portfolio-page min-h-[calc(100vh-8rem)] py-10 sm:py-14">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-<!-- ... existing code ... -->
-        <!-- =====================================================================
-             PAGE 3 OF 5: FILTERABLE PROJECTS & LEADERSHIP SHOWCASE (5 CASE STUDIES)
-        ====================================================================== -->
-        <section id="projects" data-page-index="2" class="portfolio-page min-h-[calc(100vh-8rem)] py-10 sm:py-14">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-<!-- ... existing code ... -->
-        <!-- =====================================================================
-             PAGE 4 OF 5: COLOR-CODED SKILLS & CAPABILITIES CONSTELLATION
-        ====================================================================== -->
-        <section id="skills" data-page-index="3" class="portfolio-page min-h-[calc(100vh-8rem)] py-10 sm:py-14">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="max-w-2xl mb-10">
-<!-- ... existing code ... -->
-        <!-- =====================================================================
-             PAGE 5 OF 5: INTERACTIVE CONTACT & COLLABORATION SECTION
-        ====================================================================== -->
-        <section id="contact" data-page-index="4" class="portfolio-page min-h-[calc(100vh-8rem)] py-10 sm:py-14">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-<!-- ... existing code ... -->
-        </section>
-
-        <!-- DECK PAGER BAR: PAGE INDICATOR & PREVIOUS / NEXT CONTROLS -->
-        <div id="deckPager" class="no-print max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 pb-5 pt-2">
-            <div class="glass-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
-                <button type="button" id="prevPageBtn" onclick="prevPage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/80 dark:bg-cosmic-900/80 border border-indigo-200 dark:border-indigo-400/20 text-slate-800 dark:text-white hover:border-cyanGlow-400 disabled:opacity-40 disabled:pointer-events-none transition">
-                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
-                    <span>Previous</span>
-                </button>
-
-                <div class="flex flex-col items-center gap-1.5">
-                    <span id="pageIndicatorText" class="font-mono text-xs font-bold tracking-wider text-slate-700 dark:text-cyanGlow-300">
-                        Page 1 of 5 • Cover
-                    </span>
-                    <div id="pageDots" class="flex items-center gap-1.5">
-                        <button type="button" onclick="goToPage(0)" aria-label="Go to Page 1" class="page-dot w-6 h-1.5 rounded-full bg-gradient-to-r from-cobalt-600 via-violetPrism-600 to-coralAmber-500 transition-all"></button>
-                        <button type="button" onclick="goToPage(1)" aria-label="Go to Page 2" class="page-dot w-2 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></button>
-                        <button type="button" onclick="goToPage(2)" aria-label="Go to Page 3" class="page-dot w-2 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></button>
-                        <button type="button" onclick="goToPage(3)" aria-label="Go to Page 4" class="page-dot w-2 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></button>
-                        <button type="button" onclick="goToPage(4)" aria-label="Go to Page 5" class="page-dot w-2 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 transition-all"></button>
-                    </div>
-                </div>
-
-                <button type="button" id="nextPageBtn" onclick="nextPage()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-gradient-to-r from-cobalt-600 via-violetPrism-600 to-coralAmber-500 text-white shadow-md hover:opacity-95 disabled:opacity-40 disabled:pointer-events-none transition">
-                    <span>Next</span>
-                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
-                </button>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-<!-- ... existing code ... -->
-        // 10. MULTI-PAGE VIEW SWITCHER (PAGES 1 TO 5 + KEYBOARD ARROWS)
-        const pages = Array.from(document.querySelectorAll('.portfolio-page'));
-        const pageLabels = [
-            'Cover',
-            'About & Journey',
-            'Projects & Leadership',
-            'Skills Constellation',
-            'Contact'
-        ];
-        let currentPageIndex = 0;
-
-        function goToPage(index) {
-            if (index < 0 || index >= pages.length) return;
-            currentPageIndex = index;
-
-            pages.forEach((page, idx) => {
-                if (idx === currentPageIndex) {
-                    page.classList.add('page-active');
-                    requestAnimationFrame(() => {
-                        requestAnimationFrame(() => {
-                            page.classList.add('page-visible');
-                        });
-                    });
-                } else {
-                    page.classList.remove('page-visible');
-                    page.classList.remove('page-active');
-                }
-            });
-
-            document.querySelectorAll('.page-nav-btn').forEach(btn => {
-                const btnIdx = Number(btn.dataset.page);
-                btn.classList.toggle('is-current', btnIdx === currentPageIndex);
-            });
-
-            const dots = document.querySelectorAll('.page-dot');
-            dots.forEach((dot, idx) => {
-                if (idx === currentPageIndex) {
-                    dot.className = 'page-dot w-6 h-1.5 rounded-full bg-gradient-to-r from-cobalt-600 via-violetPrism-600 to-coralAmber-500 transition-all';
-                } else {
-                    dot.className = 'page-dot w-2 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600 hover:bg-violetPrism-400 transition-all';
-                }
-            });
-
-            const indicator = document.getElementById('pageIndicatorText');
-            if (indicator) {
-                indicator.textContent = `Page ${currentPageIndex + 1} of ${pages.length} • ${pageLabels[currentPageIndex]}`;
-            }
-
-            const prevBtn = document.getElementById('prevPageBtn');
-            const nextBtn = document.getElementById('nextPageBtn');
-            if (prevBtn) prevBtn.disabled = currentPageIndex === 0;
-            if (nextBtn) nextBtn.disabled = currentPageIndex === pages.length - 1;
-
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function nextPage() {
-            if (currentPageIndex < pages.length - 1) {
-                goToPage(currentPageIndex + 1);
-            }
-        }
-
-        function prevPage() {
-            if (currentPageIndex > 0) {
-                goToPage(currentPageIndex - 1);
-            }
-        }
-
-        document.addEventListener('keydown', (e) => {
-            const activeTag = document.activeElement ? document.activeElement.tagName.toLowerCase() : '';
-            const isEditingText = activeTag === 'input' || activeTag === 'textarea' || document.activeElement?.isContentEditable;
-            if (isEditingText) return;
-            if (!document.getElementById('projectModal').classList.contains('hidden')) return;
-
-            if (e.key === 'ArrowRight') nextPage();
-            if (e.key === 'ArrowLeft') prevPage();
-        });
-
-        goToPage(0);
-
-        // 11. SCROLL REVEAL OBSERVER (KEPT FOR COMPATIBILITY)
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('revealed');
-                }
-            });
-        }, { threshold: 0.1 });
-
-        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
-    </script>
+  <footer><p>© 2026 Your Name</p></footer>
 </body>
 </html>
