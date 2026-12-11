@@ -97,8 +97,18 @@
             transition: background 0.35s ease, border-color 0.35s ease;
         }
 
+        .nav-tab {
+            color: #575249;
+        }
+        .nav-tab:hover {
+            color: #161412;
+            background: rgba(255, 255, 255, 0.65);
+        }
         .nav-tab.active {
             position: relative;
+            background: #ffffff;
+            color: #161412;
+            box-shadow: 0 2px 8px rgba(22, 20, 18, 0.08);
         }
         .nav-tab.active::after {
             content: '';
@@ -147,24 +157,83 @@
             background: #23201d;
         }
 
-        /* Animated Dashed SVG Path for Journey */
+        /* Animated Dashed SVG Path for Journey (Garis Putus-Putus Curve & Bergerak) */
         @keyframes dashFlow {
+            from {
+                stroke-dashoffset: 48;
+            }
             to {
-                stroke-dashoffset: -48;
+                stroke-dashoffset: 0;
             }
         }
         .journey-svg-path {
-            stroke-dasharray: 12 12;
-            animation: dashFlow 2.4s linear infinite;
+            stroke-dasharray: 14 10;
+            animation: dashFlow 1.25s linear infinite;
+        }
+        .journey-svg-glow {
+            filter: drop-shadow(0 0 8px rgba(184, 148, 86, 0.38));
         }
 
-        /* Creative Portrait Frame Animations */
-        @keyframes frameFloat {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-7px) rotate(0.6deg); }
+        /* Expandable Leadership Takeaways Drawer inside Journey Cards */
+        .journey-takeaways-drawer {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease, margin-top 0.28s ease;
+            margin-top: 0;
         }
-        .creative-frame-float {
-            animation: frameFloat 6s ease-in-out infinite;
+        .journey-takeaways-drawer > div {
+            overflow: hidden;
+        }
+        .journey-milestone-row.is-expanded .journey-takeaways-drawer {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 0.9rem;
+        }
+        .journey-milestone-row.is-expanded .journey-box-motion {
+            border-color: rgba(184, 148, 86, 0.72);
+            box-shadow: 0 22px 44px -12px rgba(22, 20, 18, 0.18), 0 8px 20px -6px rgba(184, 148, 86, 0.22);
+        }
+        .journey-chevron-icon {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .journey-milestone-row.is-expanded .journey-chevron-icon {
+            transform: rotate(180deg);
+        }
+
+        /* Interactive Waypoint Node Highlight */
+        .journey-anchor-node, .journey-mobile-node {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background-color 0.28s ease;
+            cursor: pointer;
+        }
+        .journey-milestone-row:hover .journey-anchor-node,
+        .journey-milestone-row:hover .journey-mobile-node,
+        .journey-milestone-row.is-expanded .journey-anchor-node,
+        .journey-milestone-row.is-expanded .journey-mobile-node {
+            transform: scale(1.3);
+            box-shadow: 0 0 0 6px rgba(184, 148, 86, 0.25);
+        }
+
+        /* Portrait Frame: Static until cursor hovers on the picture, matching .journey-box-motion */
+        .portrait-perspective-wrap {
+            perspective: 1100px;
+        }
+        .portrait-box-motion {
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            z-index: 1;
+        }
+        .portrait-box-motion:hover {
+            transform: translateY(-12px) translateZ(30px) scale(1.045);
+            z-index: 20;
+        }
+        .portrait-main-card {
+            transition: box-shadow 0.32s ease, border-color 0.32s ease;
+        }
+        .portrait-box-motion:hover .portrait-main-card {
+            box-shadow: 0 22px 44px -12px rgba(22, 20, 18, 0.20), 0 10px 20px -6px rgba(184, 148, 86, 0.20);
+            border-color: rgba(184, 148, 86, 0.65);
         }
 
         /* Project Card: Static until cursor arrow hovers on the box, then pops up */
@@ -201,39 +270,90 @@
             z-index: 20;
         }
 
+        /* Skills Box: Compact Cards with Purely Upward Hover Lift (No Scaling or 3D Tilt) */
+        .skill-card-upward {
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+            position: relative;
+            z-index: 1;
+        }
+        .skill-card-upward:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 34px -10px rgba(22, 20, 18, 0.16), 0 6px 16px -4px rgba(184, 148, 86, 0.18);
+            border-color: rgba(184, 148, 86, 0.65);
+            z-index: 10;
+        }
+        .skill-filter-pill {
+            transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .skill-filter-pill:hover {
+            transform: translateY(-2px);
+        }
+        .skill-filter-pill.active {
+            background: #161412 !important;
+            color: #ffffff !important;
+            border-color: #161412 !important;
+            box-shadow: 0 8px 18px -6px rgba(22, 20, 18, 0.28);
+        }
+        .skill-meter-fill {
+            transition: width 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .skills-gold-word {
+            background: linear-gradient(90deg, #8f6f38 0%, #b89456 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Journey Filter Pill & Gradient Heading Styles */
+        .journey-heading-gradient {
+            background: linear-gradient(90deg, #181614 0%, #575249 48%, #8f6f38 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .journey-filter-pill {
+            transition: transform 0.22s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .journey-filter-pill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px -6px rgba(22, 20, 18, 0.14);
+        }
+        .journey-filter-pill.active {
+            background: #161412 !important;
+            color: #ffffff !important;
+            border-color: #161412 !important;
+            box-shadow: 0 10px 22px -6px rgba(22, 20, 18, 0.28);
+        }
+
         /* Journey Creative Scroll Reveal & Interactive Step Focus */
         @keyframes journeySlideIn {
             0% {
                 opacity: 0;
-                transform: translateY(28px) scale(0.94);
+                transform: translateY(20px);
             }
             100% {
                 opacity: 1;
-                transform: translateY(0) scale(1);
+                transform: translateY(0);
             }
         }
         .journey-item-reveal {
             opacity: 0;
-            transform: translateY(28px) scale(0.94);
+            transform: translateY(20px);
         }
         .journey-item-reveal.is-visible {
-            animation: journeySlideIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            animation: journeySlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
-
-        .journey-card-active {
-            transform: translateY(-4px) scale(1.02);
-            box-shadow: 0 20px 45px -12px rgba(22, 20, 18, 0.22);
-            border-color: rgba(184, 148, 86, 0.65);
+        .journey-card-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+        }
+        .journey-milestone-row.is-visible .journey-card-reveal {
+            animation: journeySlideIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
         }
 
         @keyframes nodePulseRing {
             0%, 100% { box-shadow: 0 0 0 0 rgba(184, 148, 86, 0.42); }
             50% { box-shadow: 0 0 0 10px rgba(184, 148, 86, 0); }
-        }
-
-        @keyframes nodePulseRing {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(50, 81, 135, 0.40); }
-            50% { box-shadow: 0 0 0 10px rgba(50, 81, 135, 0); }
         }
         .journey-node-glow {
             animation: nodePulseRing 3s infinite;
@@ -254,10 +374,6 @@
             0%, 100% { transform: translate(0, 0) rotate(0deg); }
             50% { transform: translate(30px, 35px) rotate(12deg); }
         }
-        @keyframes geoFloatSpin {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-18px) rotate(18deg); }
-        }
         @keyframes ringSlowSpin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
@@ -269,9 +385,6 @@
         .aurora-blob-1 { animation: auroraDrift1 16s ease-in-out infinite; }
         .aurora-blob-2 { animation: auroraDrift2 20s ease-in-out infinite; }
         .aurora-blob-3 { animation: auroraDrift3 18s ease-in-out infinite; }
-        .geo-float-1 { animation: geoFloatSpin 11s ease-in-out infinite; }
-        .geo-float-2 { animation: geoFloatSpin 14s ease-in-out infinite reverse; }
-        .geo-float-3 { animation: geoFloatSpin 13s ease-in-out infinite 2s; }
         .ring-spin-slow { animation: ringSlowSpin 38s linear infinite; }
         .ring-spin-reverse { animation: ringSlowSpin 46s linear infinite reverse; }
         .wave-ribbon-sway { animation: waveSway 12s ease-in-out infinite; }
@@ -284,7 +397,7 @@
         <!-- Subtle Executive Architectural Pinstripe & Crosshair Grid -->
         <div class="absolute inset-0 opacity-40" style="background-image: linear-gradient(to right, rgba(22, 20, 18, 0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(22, 20, 18, 0.045) 1px, transparent 1px); background-size: 96px 96px;"></div>
 
-        <!-- Warm Champagne, Pearl & Taupe Ambient Aurora Orbs (Harmonizes with any outfit color) -->
+        <!-- Warm Champagne, Pearl & Taupe Ambient Aurora Orbs -->
         <div class="aurora-blob-1 absolute -top-24 -left-24 w-[460px] h-[460px] rounded-full bg-gradient-to-br from-[#dedad2]/45 to-[#dfcaa0]/35 blur-3xl"></div>
         <div class="aurora-blob-2 absolute top-1/4 -right-28 w-[480px] h-[480px] rounded-full bg-gradient-to-bl from-[#c4beb3]/30 via-[#dfcaa0]/35 to-[#3c3832]/15 blur-3xl"></div>
         <div class="aurora-blob-3 absolute -bottom-28 left-1/4 w-[460px] h-[460px] rounded-full bg-gradient-to-tr from-[#f3ead8]/55 via-[#dedad2]/40 to-[#575249]/15 blur-3xl"></div>
@@ -296,7 +409,6 @@
                     <div class="w-3 h-3 rotate-45 border border-[#b89456]/85 bg-[#faf9f6]"></div>
                 </div>
             </div>
-            <!-- Compass Axis Hairlines -->
             <div class="absolute inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[#3c3832]/20 to-transparent"></div>
             <div class="absolute inset-y-0 w-[1px] bg-gradient-to-b from-transparent via-[#3c3832]/20 to-transparent"></div>
         </div>
@@ -312,7 +424,7 @@
         <div class="hidden sm:block absolute top-24 left-8 w-16 h-16 border-t-2 border-l-2 border-[#3c3832]/25 rounded-tl-2xl"></div>
         <div class="hidden sm:block absolute bottom-20 right-8 w-16 h-16 border-b-2 border-r-2 border-[#b89456]/45 rounded-br-2xl"></div>
 
-        <!-- Diagonal Leadership Pillar Lines (Subtle Architectural Depth) -->
+        <!-- Diagonal Leadership Pillar Lines -->
         <svg class="absolute inset-0 w-full h-full opacity-45" viewBox="0 0 1440 900" preserveAspectRatio="none" fill="none">
             <line x1="-100" y1="780" x2="620" y2="-80" stroke="url(#execDiag1)" stroke-width="1.2" />
             <line x1="880" y1="960" x2="1560" y2="120" stroke="url(#execDiag2)" stroke-width="1.2" />
@@ -403,76 +515,73 @@
     <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 pb-24">
 
         <!-- =====================================================================
-             PAGE 1: HOME (Hero, Large Blank Picture Frame, Name, LinkedIn & GitHub, About Me)
+             PAGE 1: HOME (Hero, Portrait Frame, Name, LinkedIn & GitHub, About Me)
         ====================================================================== -->
         <section id="page-home" class="page-view active">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
                 
-                <!-- Left Column: Larger Creative Blank Profile Picture Frame & Professional Social Links -->
+                <!-- Left Column: Portrait Picture Frame & Professional Social Links -->
                 <div class="lg:col-span-5 flex flex-col items-center">
-                    <div class="relative group w-80 h-[360px] sm:w-[350px] sm:h-[420px] md:w-[385px] md:h-[455px] creative-frame-float">
-                        <!-- Neutral Champagne Gold & Obsidian Aura (Pairs effortlessly with any outfit color) -->
-                        <div class="absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-[#c4beb3] via-[#dfcaa0] to-[#3c3832] opacity-35 blur-2xl group-hover:opacity-60 transition-opacity duration-500"></div>
+                    <div class="portrait-perspective-wrap">
+                        <div class="relative group w-80 h-[360px] sm:w-[350px] sm:h-[420px] md:w-[385px] md:h-[455px] portrait-box-motion">
+                            <!-- Neutral Champagne Gold & Obsidian Aura -->
+                            <div class="absolute -inset-4 rounded-[3rem] bg-gradient-to-tr from-[#c4beb3] via-[#dfcaa0] to-[#3c3832] opacity-35 blur-2xl group-hover:opacity-60 transition-opacity duration-500"></div>
 
-                        <!-- Tilted Architectural Offset Accent Card Behind Frame -->
-                        <div class="absolute inset-0 rounded-[2.6rem] bg-gradient-to-br from-[#dedad2]/45 via-[#dfcaa0]/35 to-[#3c3832]/15 border border-white/90 rotate-3 group-hover:rotate-6 transition-transform duration-500 shadow-lg"></div>
-                        <div class="absolute inset-0 rounded-[2.6rem] bg-white/80 border border-[#dedad2] -rotate-2 group-hover:-rotate-4 transition-transform duration-500"></div>
+                            <!-- Tilted Architectural Offset Accent Card Behind Frame -->
+                            <div class="absolute inset-0 rounded-[2.6rem] bg-gradient-to-br from-[#dedad2]/45 via-[#dfcaa0]/35 to-[#3c3832]/15 border border-white/90 rotate-3 group-hover:rotate-6 transition-transform duration-500 shadow-lg"></div>
+                            <div class="absolute inset-0 rounded-[2.6rem] bg-white/80 border border-[#dedad2] -rotate-2 group-hover:-rotate-4 transition-transform duration-500"></div>
 
-                        <!-- Corner Creative Leadership Emblems -->
-                        <div class="absolute -top-3 -left-3 w-11 h-11 rounded-2xl bg-gradient-to-br from-[#dfcaa0] to-[#8f6f38] text-white flex items-center justify-center shadow-lg z-20 -rotate-12 group-hover:rotate-0 transition-transform duration-300">
-                            <i class="fa-solid fa-crown text-sm"></i>
-                        </div>
-                        <div class="absolute -top-2.5 -right-2.5 w-9 h-9 rounded-full bg-gradient-to-br from-[#3c3832] to-[#161412] text-white flex items-center justify-center shadow-md z-20 group-hover:scale-110 transition-transform duration-300">
-                            <i class="fa-solid fa-star text-xs text-[#f3ead8]"></i>
-                        </div>
-                        
-                        <!-- Main Gallery Portrait Frame -->
-                        <div class="relative w-full h-full rounded-[2.6rem] p-3.5 bg-white/95 shadow-2xl shadow-[#161412]/14 border-2 border-white overflow-hidden z-10">
-                            <!-- Viewfinder Corner Brackets -->
-                            <span class="absolute top-5 left-5 w-4 h-4 border-t-2 border-l-2 border-[#3c3832]/75 rounded-tl-md z-20 pointer-events-none"></span>
-                            <span class="absolute top-5 right-5 w-4 h-4 border-t-2 border-r-2 border-[#161412]/75 rounded-tr-md z-20 pointer-events-none"></span>
-                            <span class="absolute bottom-5 left-5 w-4 h-4 border-b-2 border-l-2 border-[#b89456]/85 rounded-bl-md z-20 pointer-events-none"></span>
-                            <span class="absolute bottom-5 right-5 w-4 h-4 border-b-2 border-r-2 border-[#575249]/75 rounded-br-md z-20 pointer-events-none"></span>
+                            <!-- Corner Creative Leadership Emblems -->
+                            <div class="absolute -top-3 -left-3 w-11 h-11 rounded-2xl bg-gradient-to-br from-[#dfcaa0] to-[#8f6f38] text-white flex items-center justify-center shadow-lg z-20 -rotate-12 group-hover:rotate-0 transition-transform duration-300">
+                                <i class="fa-solid fa-crown text-sm"></i>
+                            </div>
+                            <div class="absolute -top-2.5 -right-2.5 w-9 h-9 rounded-full bg-gradient-to-br from-[#3c3832] to-[#161412] text-white flex items-center justify-center shadow-md z-20 group-hover:scale-110 transition-transform duration-300">
+                                <i class="fa-solid fa-star text-xs text-[#f3ead8]"></i>
+                            </div>
+                            
+                            <!-- Main Gallery Portrait Frame -->
+                            <div class="portrait-main-card relative w-full h-full rounded-[2.6rem] p-3.5 bg-white/95 shadow-2xl shadow-[#161412]/14 border-2 border-white overflow-hidden z-10">
+                                <!-- Viewfinder Corner Brackets -->
+                                <span class="absolute top-5 left-5 w-4 h-4 border-t-2 border-l-2 border-[#3c3832]/75 rounded-tl-md z-20 pointer-events-none"></span>
+                                <span class="absolute top-5 right-5 w-4 h-4 border-t-2 border-r-2 border-[#161412]/75 rounded-tr-md z-20 pointer-events-none"></span>
+                                <span class="absolute bottom-5 left-5 w-4 h-4 border-b-2 border-l-2 border-[#b89456]/85 rounded-bl-md z-20 pointer-events-none"></span>
+                                <span class="absolute bottom-5 right-5 w-4 h-4 border-b-2 border-r-2 border-[#575249]/75 rounded-br-md z-20 pointer-events-none"></span>
 
-                            <!-- Blank Frame State (Default when no image is uploaded) -->
-                            <div id="blank-photo-frame" class="w-full h-full rounded-[2.1rem] bg-gradient-to-br from-[#faf9f6] via-[#f3f1ec] to-[#f7f2e8] border-2 border-dashed border-[#c4beb3] flex flex-col items-center justify-center p-6 text-center transition-all duration-300 group-hover:border-[#161412] group-hover:bg-[#efede9]/70 relative overflow-hidden">
-                                <!-- Decorative Subtle Rings Inside Blank Frame -->
-                                <div class="w-44 h-44 rounded-full border border-[#dedad2] flex items-center justify-center">
-                                    <div class="w-32 h-32 rounded-full border border-dashed border-[#b89456]/80 flex items-center justify-center">
-                                        <div class="w-16 h-16 rounded-2xl bg-white text-[#161412] border border-[#dedad2] flex items-center justify-center shadow-sm group-hover:scale-110 transition-all">
-                                            <i class="fa-regular fa-image text-2xl"></i>
+                                <!-- Fallback Placeholder (Shown automatically if src is empty or fails to load) -->
+                                <div id="portrait-fallback" class="w-full h-full rounded-[2.1rem] bg-gradient-to-br from-[#faf9f6] via-[#f3f1ec] to-[#f7f2e8] border-2 border-dashed border-[#c4beb3] flex flex-col items-center justify-center p-6 text-center">
+                                    <div class="w-40 h-40 rounded-full border border-[#dedad2] flex items-center justify-center">
+                                        <div class="w-28 h-28 rounded-full border border-dashed border-[#b89456]/80 flex items-center justify-center">
+                                            <span class="font-display font-extrabold text-2xl text-[#161412] tracking-wider">KA</span>
                                         </div>
                                     </div>
+                                    <span class="text-xs font-extrabold tracking-widest uppercase text-[#161412] mt-4">Portrait Frame</span>
+                                    <span class="text-[11px] text-stone-400 mt-1">Set image path in &lt;img id="profile-image"&gt;</span>
                                 </div>
-                                <span class="text-xs font-extrabold tracking-widest uppercase text-[#161412] mt-4">Portrait Canvas</span>
-                                <span class="text-[11px] text-stone-400 mt-1 opacity-0 group-hover:opacity-100 transition-opacity">Hover to upload photo</span>
+
+                                <!-- =================================================================
+                                     [EDIT HERE 1: PROFILE PICTURE]
+                                     Change src="your-photo.jpg" to your image filename or URL
+                                ================================================================== -->
+                                <img id="profile-image" 
+                                     src="your-photo.jpg" 
+                                     alt="KHALISAH AQILAH BINTI MOHD AMIN" 
+                                     onload="document.getElementById('portrait-fallback').classList.add('hidden'); this.classList.remove('hidden');"
+                                     onerror="this.classList.add('hidden'); document.getElementById('portrait-fallback').classList.remove('hidden');"
+                                     class="hidden w-full h-full object-cover rounded-[2.1rem] transition-transform duration-500 group-hover:scale-105">
                             </div>
 
-                            <!-- Uploaded Image (Hidden when blank) -->
-                            <img id="profile-image" 
-                                 src="" 
-                                 alt="KHALISAH AQILAH BINTI MOHD AMIN" 
-                                 class="hidden w-full h-full object-cover rounded-[2.1rem] transition-transform duration-500 group-hover:scale-105">
-                            
-                            <!-- Quick Photo Upload Overlay -->
-                            <label for="quick-photo-input" class="absolute inset-3.5 rounded-[2.1rem] bg-[#161412]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center text-white cursor-pointer backdrop-blur-[2px] z-30">
-                                <div class="w-12 h-12 rounded-2xl bg-white/20 flex items-center justify-center mb-2 border border-[#dfcaa0]/80">
-                                    <i class="fa-solid fa-camera text-xl text-[#f3ead8]"></i>
-                                </div>
-                                <span class="text-sm font-semibold">Upload Photo</span>
-                                <span class="text-xs text-stone-200 mt-0.5">Optional</span>
-                            </label>
-                            <input type="file" id="quick-photo-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)">
-                        </div>
-
-                        <!-- Floating Status Badge -->
-                        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 glass-card px-4 py-2 rounded-2xl flex items-center gap-2 whitespace-nowrap shadow-lg z-20">
-                            <span class="w-2.5 h-2.5 rounded-full bg-[#b89456] animate-ping"></span>
-                            <span id="profile-status" class="text-xs font-bold text-[#161412]">Open to Opportunities</span>
+                            <!-- Floating Status Badge -->
+                            <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 glass-card px-4 py-2 rounded-2xl flex items-center gap-2 whitespace-nowrap shadow-lg z-20">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#b89456] animate-ping"></span>
+                                <span id="profile-status" class="text-xs font-bold text-[#161412]">Open to Opportunities</span>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- LinkedIn, GitHub & Email Quick Action Row -->
+                    <!-- =================================================================
+                         [EDIT HERE 2: LINKEDIN, GITHUB & EMAIL LINKS]
+                         Replace href="..." and email text below with your own links
+                    ================================================================== -->
                     <div class="flex flex-wrap items-center justify-center gap-2.5 mt-10">
                         <a id="home-linkedin-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="px-4 h-11 rounded-2xl glass-card flex items-center gap-2 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white transition-all text-xs sm:text-sm font-bold shadow-sm">
                             <i class="fa-brands fa-linkedin text-base"></i>
@@ -493,7 +602,7 @@
                 <div class="lg:col-span-7 space-y-6">
                     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#c4beb3] text-[#161412] text-xs sm:text-sm font-bold shadow-xs">
                         <span class="w-2 h-2 rounded-full bg-[#b89456]"></span>
-                        <span>Creative Technologist & Digital Portfolio</span>
+                        <span>Creative Technologist &amp; Digital Portfolio</span>
                     </div>
 
                     <div>
@@ -502,7 +611,7 @@
                             KHALISAH AQILAH BINTI MOHD AMIN
                         </h1>
                         <p id="profile-role" class="text-base sm:text-lg font-semibold text-[#575249] mt-2.5">
-                            Creative Technologist, UI/UX Designer & Digital Innovator
+                            Creative Technologist, UI/UX Designer &amp; Digital Innovator
                         </p>
                     </div>
 
@@ -527,32 +636,28 @@
                         <!-- Executive Leadership Highlights Grid -->
                         <div class="grid grid-cols-3 gap-3 pt-2">
                             <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#faf9f6] to-[#efede9] border border-[#c4beb3] text-center">
-                                <div id="stat-1-num" class="text-2xl font-display font-extrabold text-[#23201d]">3+</div>
-                                <div id="stat-1-label" class="text-xs font-semibold text-stone-700 mt-0.5">Years Creating</div>
+                                <p class="text-xl sm:text-2xl font-display font-extrabold text-[#161412]">3+</p>
+                                <p class="text-[11px] sm:text-xs font-semibold text-[#575249] mt-0.5">Years Experience</p>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#f3f1ec] to-[#e7e4dc] border border-[#b5aea1] text-center">
-                                <div id="stat-2-num" class="text-2xl font-display font-extrabold text-[#161412]">20+</div>
-                                <div id="stat-2-label" class="text-xs font-semibold text-stone-700 mt-0.5">Projects Built</div>
+                            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#faf9f6] to-[#f3ead8] border border-[#dfcaa0] text-center">
+                                <p class="text-xl sm:text-2xl font-display font-extrabold text-[#8f6f38]">12+</p>
+                                <p class="text-[11px] sm:text-xs font-semibold text-[#575249] mt-0.5">Key Initiatives</p>
                             </div>
-                            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#fbf7ef] to-[#f3ead8] border border-[#dfcaa0] text-center">
-                                <div id="stat-3-num" class="text-2xl font-display font-extrabold text-[#8f6f38]">100%</div>
-                                <div id="stat-3-label" class="text-xs font-semibold text-stone-700 mt-0.5">Passion Driven</div>
+                            <div class="p-3.5 rounded-2xl bg-gradient-to-br from-[#faf9f6] to-[#efede9] border border-[#c4beb3] text-center">
+                                <p class="text-xl sm:text-2xl font-display font-extrabold text-[#161412]">100%</p>
+                                <p class="text-[11px] sm:text-xs font-semibold text-[#575249] mt-0.5">Strategic Focus</p>
                             </div>
                         </div>
 
-                        <!-- Commanding Call-To-Action Buttons -->
+                        <!-- Quick Navigation CTAs -->
                         <div class="flex flex-wrap items-center gap-3 pt-2">
-                            <button onclick="navigateTo('projects')" class="px-5 py-3.5 rounded-2xl bg-gradient-to-r from-[#3c3832] via-[#23201d] to-[#161412] hover:from-[#575249] hover:to-[#23201d] text-white font-semibold text-sm shadow-lg shadow-[#161412]/20 transition-all flex items-center gap-2 active:scale-95">
+                            <button onclick="navigateTo('projects')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#23201d] to-[#161412] hover:from-[#3c3832] hover:to-[#23201d] text-white text-xs sm:text-sm font-bold shadow-md transition-all flex items-center gap-2 border border-[#b89456]/40">
                                 <span>Explore Projects</span>
-                                <i class="fa-solid fa-arrow-right text-[#f3ead8]"></i>
+                                <i class="fa-solid fa-arrow-right text-xs text-[#dfcaa0]"></i>
                             </button>
-                            <button onclick="navigateTo('journey')" class="px-5 py-3.5 rounded-2xl bg-[#faf9f6] hover:bg-[#efede9] text-[#161412] border border-[#c4beb3] font-semibold text-sm transition-all flex items-center gap-2 active:scale-95">
-                                <i class="fa-solid fa-compass text-[#575249]"></i>
-                                <span>Explore Journey</span>
-                            </button>
-                            <button onclick="navigateTo('contact')" class="px-5 py-3.5 rounded-2xl bg-[#fbf7ef] hover:bg-[#f3ead8] text-[#6b5227] border border-[#dfcaa0] font-semibold text-sm transition-all flex items-center gap-2 active:scale-95">
-                                <i class="fa-solid fa-paper-plane text-[#b89456]"></i>
-                                <span>Contact Me</span>
+                            <button onclick="navigateTo('journey')" class="px-5 py-2.5 rounded-xl bg-white hover:bg-[#efede9] text-[#161412] text-xs sm:text-sm font-bold border border-[#c4beb3] transition-all flex items-center gap-2">
+                                <i class="fa-solid fa-compass text-xs text-[#8f6f38]"></i>
+                                <span>View Journey</span>
                             </button>
                         </div>
                     </div>
@@ -561,856 +666,1125 @@
         </section>
 
         <!-- =====================================================================
-             PAGE 2: SKILLS (Dedicated Skills Page)
+             PAGE 2: SKILLS (Compact 3-Column Grid with Upward Hover Lift)
         ====================================================================== -->
         <section id="page-skills" class="page-view">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#c4beb3] text-[#161412] text-xs font-bold uppercase tracking-wider mb-3">
-                    <i class="fa-solid fa-bolt text-[#b89456]"></i> Capabilities & Expertise
-                </span>
-                <h1 class="text-3xl sm:text-4xl font-display font-extrabold text-[#181614]">
-                    My Creative & <span class="bg-gradient-to-r from-[#3c3832] via-[#161412] to-[#8f6f38] bg-clip-text text-transparent">Technical Skills</span>
-                </h1>
-                <p class="text-stone-600 mt-3 text-sm sm:text-base">
-                    A blend of modern web engineering, thoughtful interface design, and creative problem-solving tools.
-                </p>
-            </div>
-
-            <!-- Skill Category Filter Pills -->
-            <div class="flex flex-wrap items-center justify-center gap-2 mb-8">
-                <button onclick="filterSkills('all')" class="skill-filter-btn active px-4 py-2 rounded-2xl text-sm font-semibold bg-[#161412] text-white shadow-md shadow-[#161412]/15 transition-all">
-                    All Skills
-                </button>
-                <button onclick="filterSkills('Technical')" class="skill-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
-                    Technical
-                </button>
-                <button onclick="filterSkills('Design')" class="skill-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
-                    Creative & Design
-                </button>
-                <button onclick="filterSkills('Tools')" class="skill-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
-                    Tools & Platforms
-                </button>
-            </div>
-
-            <!-- Skills Grid -->
-            <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Dynamically populated by JS -->
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             PAGE 3: PROJECTS (Dedicated Projects Showcase Page)
-        ====================================================================== -->
-        <section id="page-projects" class="page-view">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-                <div>
-                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#c4beb3] text-[#161412] text-xs font-bold uppercase tracking-wider mb-3">
-                        <i class="fa-solid fa-layer-group text-[#b89456]"></i> Featured Work
+            <div class="space-y-8 max-w-5xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto space-y-3">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#dedad2] text-[#181614] text-[11px] font-bold uppercase tracking-wider shadow-2xs">
+                        <i class="fa-solid fa-bolt text-[#b89456]"></i>
+                        <span>CAPABILITIES &amp; EXPERTISE</span>
                     </span>
-                    <h1 class="text-3xl sm:text-4xl font-display font-extrabold text-[#181614]">
-                        <span class="bg-gradient-to-r from-[#3c3832] via-[#161412] to-[#8f6f38] bg-clip-text text-transparent">Projects</span>
-                    </h1>
-                </div>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-[#181614] tracking-tight">
+                        My Creative &amp; Technical <span class="skills-gold-word">Skills</span>
+                    </h2>
+                    <p class="text-xs sm:text-sm text-[#575249] leading-relaxed">
+                        A blend of modern web engineering, thoughtful interface design, and creative problem-solving tools.
+                    </p>
 
-                <!-- Project Filter Buttons -->
-                <div class="flex flex-wrap gap-2">
-                    <button onclick="filterProjects('all')" class="project-filter-btn active px-4 py-2 rounded-2xl text-sm font-semibold bg-[#161412] text-white shadow-md shadow-[#161412]/15 transition-all">
-                        All
-                    </button>
-                    <button onclick="filterProjects('Web App')" class="project-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
-                        Web Apps
-                    </button>
-                    <button onclick="filterProjects('Design')" class="project-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
-                        UI/UX Design
-                    </button>
-                    <button onclick="filterProjects('Creative')" class="project-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
-                        Creative
-                    </button>
-                </div>
-            </div>
-
-            <!-- Projects Grid (Compact, Smaller Animated Boxes) -->
-            <div id="projects-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-4xl mx-auto">
-                <!-- Dynamically populated by JS -->
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             PAGE 4: JOURNEY (Creative Winding Constellation & Broken-Thread Map)
-        ====================================================================== -->
-        <section id="page-journey" class="page-view">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#c4beb3] text-[#161412] text-xs font-bold uppercase tracking-wider mb-3">
-                    <i class="fa-solid fa-compass text-[#b89456]"></i> Creative Story & Chapters
-                </span>
-                <h1 class="text-3xl sm:text-4xl font-display font-extrabold text-[#181614]">
-                    The <span class="bg-gradient-to-r from-[#3c3832] via-[#161412] to-[#8f6f38] bg-clip-text text-transparent">Journey</span> Map
-                </h1>
-                <p class="text-stone-600 mt-3 text-sm sm:text-base">
-                    A creative chronicle of my milestones, breakthroughs, and turning points—connected by broken threads where each chapter sparked a bold new direction.
-                </p>
-
-                <!-- Journey Chapter Filter Pills -->
-                <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
-                    <button onclick="filterJourney('all')" class="journey-filter-btn active px-4 py-1.5 rounded-full text-xs font-bold bg-[#161412] text-white shadow-sm transition-all">
-                        All Chapters
-                    </button>
-                    <button onclick="filterJourney('Career')" class="journey-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white/95 text-[#23201d] border border-[#c4beb3] hover:bg-[#faf9f6] transition-all">
-                        <i class="fa-solid fa-briefcase mr-1"></i> Career
-                    </button>
-                    <button onclick="filterJourney('Achievement')" class="journey-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white/95 text-[#8f6f38] border border-[#dfcaa0] hover:bg-[#fbf7ef] transition-all">
-                        <i class="fa-solid fa-trophy mr-1"></i> Achievements
-                    </button>
-                    <button onclick="filterJourney('Education')" class="journey-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white/95 text-[#3c3832] border border-[#b5aea1] hover:bg-[#f3f1ec] transition-all">
-                        <i class="fa-solid fa-graduation-cap mr-1"></i> Education
-                    </button>
-                </div>
-            </div>
-
-            <!-- Creative Journey Map Container -->
-            <div class="relative max-w-3xl mx-auto py-4">
-                <!-- Sweeping Curved Broken-String Spine Behind Journey Cards -->
-                <svg class="hidden md:block absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" viewBox="0 0 800 1000" preserveAspectRatio="none" fill="none">
-                    <!-- Deep Sweeping Curved Broken Thread -->
-                    <path class="journey-svg-path"
-                          d="M 400 20 C 690 120, 690 250, 400 340 C 110 430, 110 560, 400 660 C 690 760, 690 890, 400 980"
-                          stroke="url(#journeyCurvedGrad)"
-                          stroke-width="3.5"
-                          stroke-linecap="round" />
-                    <!-- Intentional Snapped String Knots Along the Sweeping Curve -->
-                    <circle cx="618" cy="180" r="5" fill="#ffffff" stroke="#3c3832" stroke-width="2.5" />
-                    <circle cx="182" cy="500" r="5" fill="#ffffff" stroke="#161412" stroke-width="2.5" />
-                    <circle cx="618" cy="820" r="5" fill="#ffffff" stroke="#b89456" stroke-width="2.5" />
-                    <defs>
-                        <linearGradient id="journeyCurvedGrad" x1="0" y1="0" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
-                            <stop offset="0%" stop-color="#787166" />
-                            <stop offset="40%" stop-color="#3c3832" />
-                            <stop offset="72%" stop-color="#161412" />
-                            <stop offset="100%" stop-color="#b89456" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-
-                <div id="journey-timeline" class="relative z-10 space-y-6 md:space-y-8">
-                    <!-- Dynamically populated by JS -->
-                </div>
-            </div>
-        </section>
-
-        <!-- =====================================================================
-             PAGE 5: CONTACT (Dedicated Contact Page with LinkedIn & GitHub)
-        ====================================================================== -->
-        <section id="page-contact" class="page-view">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/95 border border-[#c4beb3] text-[#161412] text-xs font-bold uppercase tracking-wider mb-3">
-                    <i class="fa-solid fa-paper-plane text-[#b89456]"></i> Get In Touch
-                </span>
-                <h1 class="text-3xl sm:text-4xl font-display font-extrabold text-[#181614]">
-                    Contact <span class="bg-gradient-to-r from-[#3c3832] via-[#161412] to-[#8f6f38] bg-clip-text text-transparent">Me</span>
-                </h1>
-                <p class="text-stone-600 mt-3 text-sm sm:text-base">
-                    Have a project idea, collaboration, or opportunity for <strong class="text-[#161412]">KHALISAH AQILAH BINTI MOHD AMIN</strong>? Reach out directly or connect on LinkedIn & GitHub!
-                </p>
-            </div>
-
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-5xl mx-auto">
-                <!-- Left Column: Direct Contact Cards + LinkedIn & GitHub -->
-                <div class="lg:col-span-5 space-y-4">
-                    <!-- Email Card -->
-                    <div class="glass-card rounded-3xl p-5 flex items-center gap-4 hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#575249] to-[#23201d] text-white flex items-center justify-center text-lg shadow-md shadow-[#23201d]/20 shrink-0">
-                            <i class="fa-solid fa-envelope"></i>
-                        </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-xs font-bold uppercase tracking-wider text-[#3c3832]">Email Address</p>
-                            <p id="contact-email-text" class="text-sm font-bold text-[#181614] truncate">khalisah.aqilah@portfolio.com</p>
-                        </div>
-                        <button onclick="copyEmail()" class="px-3 py-1.5 rounded-xl bg-[#faf9f6] hover:bg-[#161412] text-[#161412] hover:text-white text-xs font-semibold border border-[#dedad2] transition-colors">
-                            Copy
+                    <!-- Category Filter Pills -->
+                    <div class="flex flex-wrap items-center justify-center gap-2 pt-2" role="tablist" aria-label="Skill Categories">
+                        <button type="button" data-skill-filter="all" onclick="filterSkills('all', this)" class="skill-filter-pill active px-4 py-1.5 rounded-full text-xs font-bold border border-[#161412] bg-[#161412] text-white">
+                            All Skills
+                        </button>
+                        <button type="button" data-skill-filter="technical" onclick="filterSkills('technical', this)" class="skill-filter-pill px-4 py-1.5 rounded-full text-xs font-bold border border-[#dedad2] bg-white text-[#181614]">
+                            Technical
+                        </button>
+                        <button type="button" data-skill-filter="design" onclick="filterSkills('design', this)" class="skill-filter-pill px-4 py-1.5 rounded-full text-xs font-bold border border-[#dedad2] bg-white text-[#181614]">
+                            Creative &amp; Design
+                        </button>
+                        <button type="button" data-skill-filter="tools" onclick="filterSkills('tools', this)" class="skill-filter-pill px-4 py-1.5 rounded-full text-xs font-bold border border-[#dedad2] bg-white text-[#181614]">
+                            Tools &amp; Platforms
                         </button>
                     </div>
+                </div>
 
-                    <!-- Phone / WhatsApp Card -->
-                    <div class="glass-card rounded-3xl p-5 flex items-center gap-4 hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#23201d] to-[#161412] text-white flex items-center justify-center text-lg shadow-md shadow-[#161412]/20 shrink-0">
-                            <i class="fa-solid fa-phone"></i>
+                <!-- =================================================================
+                     [EDIT HERE 3: SKILLS CARDS]
+                     Duplicate any <div data-skill-category="..."> block below to add a skill.
+                     Valid categories: "technical" | "design" | "tools"
+                ================================================================== -->
+                <div id="skills-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+                    <!-- Skill Card 1 -->
+                    <div data-skill-category="technical" class="skill-card-item glass-card skill-card-upward rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#23201d] to-[#161412] text-white flex items-center justify-center text-xs shadow-xs">
+                                    <i class="fa-solid fa-code"></i>
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#3c3832]">Technical</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm sm:text-base text-[#181614]">Frontend Web Development</h3>
+                                <p class="text-xs text-[#787166] mt-1 line-clamp-2">HTML5, Modern CSS, Tailwind, JavaScript &amp; React</p>
+                            </div>
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-xs font-bold uppercase tracking-wider text-[#23201d]">Phone / WhatsApp</p>
-                            <p id="contact-phone-text" class="text-sm font-bold text-[#181614]">+60 12-345 6789</p>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold">
+                                <span class="text-[#575249]">Proficiency</span>
+                                <span class="text-[#8f6f38]">94%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#efede9] rounded-full overflow-hidden">
+                                <div class="skill-meter-fill h-full bg-[#161412] rounded-full" data-target-width="94%" style="width: 94%"></div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Location Card -->
-                    <div class="glass-card rounded-3xl p-5 flex items-center gap-4 hover:-translate-y-1 transition-all">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#dfcaa0] to-[#8f6f38] text-white flex items-center justify-center text-lg shadow-md shadow-[#8f6f38]/20 shrink-0">
-                            <i class="fa-solid fa-location-dot"></i>
+                    <!-- Skill Card 2 -->
+                    <div data-skill-category="design" class="skill-card-item glass-card skill-card-upward rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#23201d] to-[#161412] text-white flex items-center justify-center text-xs shadow-xs">
+                                    <i class="fa-solid fa-pen-nib"></i>
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#3c3832]">Design</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm sm:text-base text-[#181614]">UI / UX Interface Design</h3>
+                                <p class="text-xs text-[#787166] mt-1 line-clamp-2">Wireframing, interactive prototypes &amp; design systems</p>
+                            </div>
                         </div>
-                        <div class="min-w-0 flex-1">
-                            <p class="text-xs font-bold uppercase tracking-wider text-[#8f6f38]">Location</p>
-                            <p id="contact-location-text" class="text-sm font-bold text-[#181614]">Kuala Lumpur, Malaysia</p>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold">
+                                <span class="text-[#575249]">Proficiency</span>
+                                <span class="text-[#8f6f38]">92%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#efede9] rounded-full overflow-hidden">
+                                <div class="skill-meter-fill h-full bg-[#161412] rounded-full" data-target-width="92%" style="width: 92%"></div>
+                            </div>
                         </div>
                     </div>
 
-                    <!-- Professional Profiles: LinkedIn & GitHub -->
-                    <div class="glass-card rounded-3xl p-6 space-y-3">
-                        <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Professional Profiles</p>
-                        <div class="grid grid-cols-2 gap-3">
-                            <a id="contact-linkedin-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#0A66C2]/10 hover:bg-[#0A66C2] text-[#0A66C2] hover:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all border border-[#0A66C2]/20">
-                                <i class="fa-brands fa-linkedin text-lg"></i>
-                                <span>LinkedIn</span>
-                            </a>
-                            <a id="contact-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#161412]/10 hover:bg-[#161412] text-[#161412] hover:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all border border-[#161412]/15">
-                                <i class="fa-brands fa-github text-lg"></i>
-                                <span>GitHub</span>
-                            </a>
+                    <!-- Skill Card 3 -->
+                    <div data-skill-category="design" class="skill-card-item glass-card skill-card-upward rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#dfcaa0] to-[#8f6f38] text-white flex items-center justify-center text-xs shadow-xs">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#3c3832]">Design</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm sm:text-base text-[#181614]">Interactive Motion &amp; WebGL</h3>
+                                <p class="text-xs text-[#787166] mt-1 line-clamp-2">Micro-interactions, CSS animations &amp; canvas graphics</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold">
+                                <span class="text-[#575249]">Proficiency</span>
+                                <span class="text-[#8f6f38]">84%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#efede9] rounded-full overflow-hidden">
+                                <div class="skill-meter-fill h-full bg-gradient-to-r from-[#dfcaa0] to-[#8f6f38] rounded-full" data-target-width="84%" style="width: 84%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 4 -->
+                    <div data-skill-category="technical" class="skill-card-item glass-card skill-card-upward rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#23201d] to-[#161412] text-white flex items-center justify-center text-xs shadow-xs">
+                                    <i class="fa-solid fa-server"></i>
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#3c3832]">Technical</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm sm:text-base text-[#181614]">Backend &amp; API Architecture</h3>
+                                <p class="text-xs text-[#787166] mt-1 line-clamp-2">RESTful services, cloud databases &amp; data integration</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold">
+                                <span class="text-[#575249]">Proficiency</span>
+                                <span class="text-[#8f6f38]">86%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#efede9] rounded-full overflow-hidden">
+                                <div class="skill-meter-fill h-full bg-[#161412] rounded-full" data-target-width="86%" style="width: 86%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 5 -->
+                    <div data-skill-category="tools" class="skill-card-item glass-card skill-card-upward rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#dfcaa0] to-[#8f6f38] text-white flex items-center justify-center text-xs shadow-xs">
+                                    <i class="fa-solid fa-compass-drafting"></i>
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#3c3832]">Tools</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm sm:text-base text-[#181614]">Figma &amp; Prototyping Suite</h3>
+                                <p class="text-xs text-[#787166] mt-1 line-clamp-2">Component libraries, auto-layout &amp; developer handoff</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold">
+                                <span class="text-[#575249]">Proficiency</span>
+                                <span class="text-[#8f6f38]">93%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#efede9] rounded-full overflow-hidden">
+                                <div class="skill-meter-fill h-full bg-gradient-to-r from-[#dfcaa0] to-[#8f6f38] rounded-full" data-target-width="93%" style="width: 93%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill Card 6 -->
+                    <div data-skill-category="tools" class="skill-card-item glass-card skill-card-upward rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-4">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-[#23201d] to-[#161412] text-white flex items-center justify-center text-xs shadow-xs">
+                                    <i class="fa-solid fa-code-branch"></i>
+                                </span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#3c3832]">Tools</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm sm:text-base text-[#181614]">Git, GitHub &amp; Agile Workflow</h3>
+                                <p class="text-xs text-[#787166] mt-1 line-clamp-2">Version control, sprint planning &amp; cross-team delivery</p>
+                            </div>
+                        </div>
+                        <div class="space-y-1.5">
+                            <div class="flex justify-between text-[11px] font-bold">
+                                <span class="text-[#575249]">Proficiency</span>
+                                <span class="text-[#8f6f38]">90%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-[#efede9] rounded-full overflow-hidden">
+                                <div class="skill-meter-fill h-full bg-[#161412] rounded-full" data-target-width="90%" style="width: 90%"></div>
+                            </div>
                         </div>
                     </div>
                 </div>
+            </div>
+        </section>
 
-                <!-- Right Column: Interactive Message Form -->
-                <div class="lg:col-span-7">
-                    <div class="glass-card rounded-3xl p-6 sm:p-8">
-                        <h2 class="text-xl font-display font-bold text-[#181614] mb-1">Send a Direct Message</h2>
-                        <p class="text-xs sm:text-sm text-stone-500 mb-6">Fill in the form below and I will get back to you as soon as possible.</p>
+        <!-- =====================================================================
+             PAGE 3: PROJECTS (Interactive Showcase with 3D Hover Elevation)
+        ====================================================================== -->
+        <section id="page-projects" class="page-view">
+            <div class="space-y-8">
+                <div class="text-center max-w-2xl mx-auto space-y-2">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#c4beb3] text-[#8f6f38] text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-layer-group"></i> Selected Works
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-display font-extrabold text-[#181614]">Featured Projects</h2>
+                    <p class="text-sm sm:text-base text-[#575249]">A curated showcase of academic capstones, UI/UX prototypes, and software engineering projects built through hands-on problem solving.</p>
+                </div>
 
-                        <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <div>
-                                    <label class="block text-xs font-bold text-stone-700 mb-1.5">Your Name</label>
-                                    <input type="text" id="sender-name" placeholder="Enter your name" required class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-[#c4beb3] focus:border-[#3c3832] focus:ring-2 focus:ring-[#efede9] focus:outline-none text-sm">
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-bold text-stone-700 mb-1.5">Your Email</label>
-                                    <input type="email" id="sender-email" placeholder="you@example.com" required class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-[#c4beb3] focus:border-[#3c3832] focus:ring-2 focus:ring-[#efede9] focus:outline-none text-sm">
-                                </div>
+                <!-- =================================================================
+                     [EDIT HERE 4: PROJECTS CARDS]
+                     Duplicate any <article class="glass-card project-box-motion ..."> block
+                     below to add a new project, and update its title, tags, and GitHub link.
+                ================================================================== -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Project 1 -->
+                    <article class="glass-card project-box-motion rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#23201d] to-[#161412] text-[#f3ead8] flex items-center justify-center">
+                                    <i class="fa-solid fa-compass-drafting"></i>
+                                </span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#f3ead8]/70 text-[#8f6f38]">UI/UX &amp; Web</span>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-stone-700 mb-1.5">Subject</label>
-                                <input type="text" id="sender-subject" placeholder="Project Inquiry / Collaboration / Hello" required class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-[#c4beb3] focus:border-[#3c3832] focus:ring-2 focus:ring-[#efede9] focus:outline-none text-sm">
+                                <h3 class="font-display font-bold text-xl text-[#181614]">Executive Strategy Hub</h3>
+                                <p class="text-sm text-[#575249] mt-2 leading-relaxed">
+                                    An interactive leadership dashboard designed to unify project KPIs, milestone tracking, and cross-functional team updates.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-2 border-t border-[#efede9]">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">Tailwind CSS</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">JavaScript</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">Design System</span>
+                            </div>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#161412] hover:text-[#8f6f38] transition-colors">
+                                <span>View Case Study</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="glass-card project-box-motion rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#dfcaa0] to-[#8f6f38] text-white flex items-center justify-center">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#efede9] text-[#3c3832]">Product Design</span>
                             </div>
                             <div>
-                                <label class="block text-xs font-bold text-stone-700 mb-1.5">Message</label>
-                                <textarea id="sender-message" rows="4" placeholder="Write your message here..." required class="w-full px-4 py-3 rounded-2xl bg-white/95 border border-[#c4beb3] focus:border-[#3c3832] focus:ring-2 focus:ring-[#efede9] focus:outline-none text-sm"></textarea>
+                                <h3 class="font-display font-bold text-xl text-[#181614]">Human-Centered Service Portal</h3>
+                                <p class="text-sm text-[#575249] mt-2 leading-relaxed">
+                                    Redesigned digital onboarding experience reducing user friction and streamlining service requests with clear visual hierarchy.
+                                </p>
                             </div>
-                            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#3c3832] via-[#23201d] to-[#161412] hover:from-[#575249] hover:to-[#23201d] text-white font-semibold text-sm shadow-lg shadow-[#161412]/20 transition-all flex items-center justify-center gap-2 active:scale-98">
-                                <i class="fa-solid fa-paper-plane text-[#f3ead8]"></i>
-                                <span>Send Message</span>
-                            </button>
-                        </form>
+                        </div>
+                        <div class="space-y-4 pt-2 border-t border-[#efede9]">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">UX Research</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">Prototyping</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">Accessibility</span>
+                            </div>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#161412] hover:text-[#8f6f38] transition-colors">
+                                <span>View Case Study</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="glass-card project-box-motion rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#3c3832] to-[#161412] text-[#dfcaa0] flex items-center justify-center">
+                                    <i class="fa-solid fa-chart-line"></i>
+                                </span>
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#f3ead8]/70 text-[#8f6f38]">Digital Innovation</span>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-[#181614]">Interactive Brand Storytelling</h3>
+                                <p class="text-sm text-[#575249] mt-2 leading-relaxed">
+                                    Motion-driven web narrative combining modular editorial layouts with smooth scroll choreography and responsive visuals.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="space-y-4 pt-2 border-t border-[#efede9]">
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">HTML5 / CSS3</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">Canvas API</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">Motion UI</span>
+                            </div>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#161412] hover:text-[#8f6f38] transition-colors">
+                                <span>View Case Study</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 4: JOURNEY (Executive Interactive 'The Journey Map' Experience)
+        ====================================================================== -->
+        <section id="page-journey" class="page-view">
+            <div class="space-y-8 max-w-5xl mx-auto">
+                <!-- Header: 'The Journey Map' Gradient Heading, Subtitle & Category Filters with Live Counts -->
+                <div class="text-center max-w-3xl mx-auto space-y-4">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white border border-[#dedad2] text-[#181614] text-[11px] font-bold uppercase tracking-wider shadow-2xs">
+                        <i class="fa-solid fa-compass text-[#b89456]"></i>
+                        <span>EXECUTIVE CHRONICLE</span>
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-display font-extrabold tracking-tight text-[#181614]">
+                        The <span class="journey-heading-gradient">Journey</span> Map
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#575249] leading-relaxed max-w-2xl mx-auto">
+                        A creative chronicle of my milestones, breakthroughs, and turning points—connected by broken threads where each chapter sparked a bold new direction.
+                    </p>
+
+                    <!-- Interactive Category Filter Pills with Live Milestone Count Badges -->
+                    <div class="flex flex-wrap items-center justify-center gap-2.5 pt-2" role="tablist" aria-label="Journey Categories">
+                        <button type="button" data-journey-filter="all" onclick="filterJourney('all', this)" class="journey-filter-pill active inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#161412] bg-[#161412] text-white">
+                            <span>All</span>
+                            <span id="journey-count-all" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#b89456] text-white">4</span>
+                        </button>
+                        <button type="button" data-journey-filter="career" onclick="filterJourney('career', this)" class="journey-filter-pill inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#c4beb3] bg-white text-[#181614]">
+                            <i class="fa-solid fa-briefcase text-xs text-[#23201d]"></i>
+                            <span>Career</span>
+                            <span id="journey-count-career" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#efede9] text-[#3c3832]">2</span>
+                        </button>
+                        <button type="button" data-journey-filter="achievements" onclick="filterJourney('achievements', this)" class="journey-filter-pill inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#dfcaa0] bg-white text-[#8f6f38]">
+                            <i class="fa-solid fa-trophy text-xs text-[#b89456]"></i>
+                            <span>Achievements</span>
+                            <span id="journey-count-achievements" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#f3ead8] text-[#8f6f38]">1</span>
+                        </button>
+                        <button type="button" data-journey-filter="education" onclick="filterJourney('education', this)" class="journey-filter-pill inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-xs sm:text-sm font-bold border border-[#c4beb3] bg-white text-[#3c3832]">
+                            <i class="fa-solid fa-graduation-cap text-xs text-[#3c3832]"></i>
+                            <span>Education</span>
+                            <span id="journey-count-education" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#efede9] text-[#3c3832]">1</span>
+                        </button>
                     </div>
+                </div>
+
+                <!-- Sleek Ascending Trajectory Strip (Bottom-to-Top Chapter Progression) -->
+                <div class="glass-card rounded-2xl px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5 border border-[#dedad2]">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
+                        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#f3ead8]/85 border border-[#dfcaa0] text-[10px] font-extrabold uppercase tracking-wider text-[#8f6f38]">
+                            <i class="fa-solid fa-arrow-trend-up"></i>
+                            <span>Ascending Trajectory • Bottom to Top</span>
+                        </span>
+                        <span id="journey-active-chapter-label" class="font-display font-extrabold text-[#181614]">Chapter 04 — Creative Technologist (Summit)</span>
+                    </div>
+                    <div id="journey-quick-jump-bar" class="flex flex-wrap items-center justify-center gap-1.5">
+                        <button type="button" onclick="jumpToMilestone('milestone-01')" data-jump-target="milestone-01" class="journey-jump-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#faf9f6] hover:bg-[#efede9] text-[#3c3832] border border-[#dedad2] transition-all">
+                            01 • Foundation
+                        </button>
+                        <i class="fa-solid fa-arrow-up text-[9px] text-[#b89456]"></i>
+                        <button type="button" onclick="jumpToMilestone('milestone-02')" data-jump-target="milestone-02" class="journey-jump-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#faf9f6] hover:bg-[#efede9] text-[#3c3832] border border-[#dedad2] transition-all">
+                            02 • Product Lead
+                        </button>
+                        <i class="fa-solid fa-arrow-up text-[9px] text-[#b89456]"></i>
+                        <button type="button" onclick="jumpToMilestone('milestone-03')" data-jump-target="milestone-03" class="journey-jump-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#faf9f6] hover:bg-[#efede9] text-[#3c3832] border border-[#dedad2] transition-all">
+                            03 • Excellence
+                        </button>
+                        <i class="fa-solid fa-arrow-up text-[9px] text-[#b89456]"></i>
+                        <button type="button" onclick="jumpToMilestone('milestone-04')" data-jump-target="milestone-04" class="journey-jump-chip px-2.5 py-1 rounded-full text-[11px] font-bold bg-[#161412] text-[#f3ead8] border border-[#161412] transition-all">
+                            04 • Present
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Dual-Layer Upward-Flowing Curved Broken-String Timeline (Garis Putus-Putus Curve & Bergerak ke Atas) -->
+                <div id="journey-timeline" class="relative py-3">
+                    <!-- Dynamic Curved Broken-String SVG Backbone (Path Built Bottom-to-Top) -->
+                    <svg id="journey-curve-svg" class="pointer-events-none absolute inset-0 w-full h-full z-0 overflow-visible" fill="none">
+                        <defs>
+                            <linearGradient id="journeyBrokenStringGrad" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0%" stop-color="#575249" stop-opacity="0.78" />
+                                <stop offset="50%" stop-color="#b89456" stop-opacity="1" />
+                                <stop offset="100%" stop-color="#161412" stop-opacity="0.92" />
+                            </linearGradient>
+                            <linearGradient id="journeyAmbientTrailGrad" x1="0" y1="1" x2="0" y2="0">
+                                <stop offset="0%" stop-color="#dfcaa0" stop-opacity="0.14" />
+                                <stop offset="50%" stop-color="#b89456" stop-opacity="0.34" />
+                                <stop offset="100%" stop-color="#dfcaa0" stop-opacity="0.22" />
+                            </linearGradient>
+                            <filter id="beadGlow" x="-80%" y="-80%" width="260%" height="260%">
+                                <feGaussianBlur stdDeviation="4" result="blur" />
+                                <feMerge>
+                                    <feMergeNode in="blur" />
+                                    <feMergeNode in="SourceGraphic" />
+                                </feMerge>
+                            </filter>
+                        </defs>
+
+                        <!-- Layer 1: Soft Champagne-Gold Ambient Glow Trail -->
+                        <path id="dynamicJourneyGlowPath" d="" stroke="url(#journeyAmbientTrailGrad)" stroke-width="10" stroke-linecap="round" class="journey-svg-glow" />
+
+                        <!-- Layer 2: Crisp Animated Dashed Broken-String Path Flowing Upward -->
+                        <path id="dynamicJourneyCurvePath" d="" stroke="url(#journeyBrokenStringGrad)" stroke-width="2.75" stroke-linecap="round" class="journey-svg-path" />
+
+                        <!-- Layer 3: Glowing Champagne-Gold Orb Rising Smoothly Bottom-to-Top Along the Curve -->
+                        <g id="journey-curve-bead">
+                            <circle r="9" fill="#b89456" opacity="0.28">
+                                <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+                                    <mpath href="#dynamicJourneyCurvePath" />
+                                </animateMotion>
+                            </circle>
+                            <circle r="5" fill="#dfcaa0" stroke="#161412" stroke-width="2" filter="url(#beadGlow)">
+                                <animateMotion dur="5s" repeatCount="indefinite" rotate="auto">
+                                    <mpath href="#dynamicJourneyCurvePath" />
+                                </animateMotion>
+                            </circle>
+                        </g>
+                    </svg>
+
+                    <!-- Ascending Visual Stack: Chapter 04 (Summit/Top) down to Chapter 01 (Foundation/Bottom) -->
+                    <!-- =================================================================
+                         [EDIT HERE 5: JOURNEY MILESTONES (TOP = LATEST, BOTTOM = START)]
+                         Duplicate any <div id="milestone-XX" ...> block to add a milestone.
+                         Valid categories: "career" | "achievements" | "education"
+                         Note: Filter counts, left/right layout, and curved dashed line update automatically!
+                    ================================================================== -->
+                    <div id="journey-milestones-list" class="relative z-10 space-y-6 md:space-y-8">
+                        <!-- SUMMIT: Chapter 04 — Career (2024 – Present) -->
+                        <div id="milestone-04" data-journey-order="4" data-journey-category="career" data-chapter-label="Chapter 04 — Creative Technologist (Summit)" class="journey-milestone-row relative grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-0 pl-8 md:pl-0">
+                            <!-- Mobile Anchor Waypoint -->
+                            <button type="button" onclick="toggleJourneyTakeaways('milestone-04')" aria-label="Focus Chapter 04" class="journey-mobile-node md:hidden absolute left-1.5 top-6 w-4 h-4 rounded-full bg-[#161412] border-[3px] border-[#dfcaa0] shadow-md journey-node-glow z-20"></button>
+
+                            <!-- Left Side Chapter Waypoint Pill (Desktop) -->
+                            <div class="journey-side-badge journey-card-reveal hidden md:flex md:col-span-5 justify-end pr-6">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#dfcaa0] text-[11px] font-extrabold uppercase tracking-wider text-[#181614] shadow-2xs">
+                                    <span class="px-2 py-0.5 rounded-full bg-[#161412] text-[#dfcaa0] text-[10px]">Ch. 04 • Summit</span>
+                                    <span>2024 – Present</span>
+                                </div>
+                            </div>
+
+                            <!-- Center Curved-Path Waypoint Node (Desktop) -->
+                            <div class="hidden md:flex md:col-span-2 justify-center items-center relative z-20">
+                                <button type="button" onclick="toggleJourneyTakeaways('milestone-04')" aria-label="Focus Chapter 04" class="journey-anchor-node journey-node-glow w-4 h-4 rounded-full bg-[#161412] border-[3px] border-[#dfcaa0] shadow-md"></button>
+                            </div>
+
+                            <!-- Compact Right Card -->
+                            <div class="journey-card-col journey-card-reveal md:col-span-5">
+                                <div onclick="toggleJourneyTakeaways('milestone-04')" class="glass-card journey-box-motion rounded-2xl p-4 sm:p-5 cursor-pointer select-none">
+                                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#8f6f38]">
+                                            <span class="md:hidden px-1.5 py-0.5 rounded-full bg-[#161412] text-[#dfcaa0] text-[9px]">Ch. 04</span>
+                                            <i class="fa-solid fa-briefcase"></i> Career
+                                        </span>
+                                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#efede9] text-[#3c3832]">2024 – Present</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-base text-[#181614] leading-snug">Creative Technologist &amp; UI/UX Designer</h3>
+                                    <p class="text-[11px] font-semibold text-[#8f6f38] mt-0.5">Executive Digital Studio • Kuala Lumpur</p>
+                                    <p class="text-xs text-[#575249] mt-2 leading-relaxed line-clamp-2">
+                                        Leading end-to-end digital product experiences, uniting executive strategy with user-centric interface engineering.
+                                    </p>
+
+                                    <!-- Compact Impact Badges & Inline Takeaways Toggle -->
+                                    <div class="mt-3 pt-2.5 border-t border-[#efede9] flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="px-2 py-0.5 rounded-md bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#181614]">+42% Engagement</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-[#f3ead8]/65 border border-[#dfcaa0] text-[10px] font-bold text-[#8f6f38]">12+ Launches</span>
+                                        </div>
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-bold text-[#3c3832] hover:text-[#8f6f38]">
+                                            <span class="journey-toggle-label">Takeaways</span>
+                                            <i class="fa-solid fa-chevron-down journey-chevron-icon text-[9px] text-[#8f6f38]"></i>
+                                        </span>
+                                    </div>
+
+                                    <!-- Expandable Leadership Reflection Drawer -->
+                                    <div class="journey-takeaways-drawer">
+                                        <div class="pt-2.5 border-t border-[#efede9] space-y-1.5">
+                                            <ul class="text-[11px] text-[#575249] space-y-1 list-disc pl-4">
+                                                <li>Architected unified design tokens ensuring consistent brand authority across web and mobile.</li>
+                                                <li>Translated executive roadmaps directly into interactive, stakeholder-ready prototypes.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 03: Chapter 03 — Achievements (2023) -->
+                        <div id="milestone-03" data-journey-order="3" data-journey-category="achievements" data-chapter-label="Chapter 03 — Innovation & Design Excellence" class="journey-milestone-row relative grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-0 pl-8 md:pl-0">
+                            <!-- Mobile Anchor Waypoint -->
+                            <button type="button" onclick="toggleJourneyTakeaways('milestone-03')" aria-label="Focus Chapter 03" class="journey-mobile-node md:hidden absolute left-1.5 top-6 w-4 h-4 rounded-full bg-[#8f6f38] border-[3px] border-[#f3ead8] shadow-md z-20"></button>
+
+                            <!-- Compact Left Card -->
+                            <div class="journey-card-col journey-card-reveal md:col-span-5 order-2 md:order-1">
+                                <div onclick="toggleJourneyTakeaways('milestone-03')" class="glass-card journey-box-motion rounded-2xl p-4 sm:p-5 cursor-pointer select-none">
+                                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#8f6f38]">
+                                            <span class="md:hidden px-1.5 py-0.5 rounded-full bg-[#8f6f38] text-white text-[9px]">Ch. 03</span>
+                                            <i class="fa-solid fa-trophy"></i> Achievements
+                                        </span>
+                                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#f3ead8]/85 text-[#8f6f38]">2023 Milestone</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-base text-[#181614] leading-snug">Digital Innovation &amp; Design Excellence</h3>
+                                    <p class="text-[11px] font-semibold text-[#8f6f38] mt-0.5">National Digital Showcase &amp; Leadership Honors</p>
+                                    <p class="text-xs text-[#575249] mt-2 leading-relaxed line-clamp-2">
+                                        Recognized for spearheading human-centered digital transformation initiatives, modular systems, and accessible showcases.
+                                    </p>
+
+                                    <!-- Compact Impact Badges & Inline Takeaways Toggle -->
+                                    <div class="mt-3 pt-2.5 border-t border-[#efede9] flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="px-2 py-0.5 rounded-md bg-[#f3ead8]/65 border border-[#dfcaa0] text-[10px] font-bold text-[#8f6f38]">Top Honoree</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#181614]">98% Accessibility</span>
+                                        </div>
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-bold text-[#3c3832] hover:text-[#8f6f38]">
+                                            <span class="journey-toggle-label">Takeaways</span>
+                                            <i class="fa-solid fa-chevron-down journey-chevron-icon text-[9px] text-[#8f6f38]"></i>
+                                        </span>
+                                    </div>
+
+                                    <!-- Expandable Leadership Reflection Drawer -->
+                                    <div class="journey-takeaways-drawer">
+                                        <div class="pt-2.5 border-t border-[#efede9] space-y-1.5">
+                                            <ul class="text-[11px] text-[#575249] space-y-1 list-disc pl-4">
+                                                <li>Demonstrated how clarity-first visual storytelling elevates executive decision tools.</li>
+                                                <li>Mentored junior designers on rapid prototyping and user-testing workflows.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Center Curved-Path Waypoint Node (Desktop) -->
+                            <div class="hidden md:flex md:col-span-2 justify-center items-center relative z-20 order-2">
+                                <button type="button" onclick="toggleJourneyTakeaways('milestone-03')" aria-label="Focus Chapter 03" class="journey-anchor-node w-4 h-4 rounded-full bg-[#8f6f38] border-[3px] border-[#f3ead8] shadow-md"></button>
+                            </div>
+
+                            <!-- Right Side Chapter Waypoint Pill (Desktop) -->
+                            <div class="journey-side-badge journey-card-reveal hidden md:flex md:col-span-5 justify-start pl-6 order-3">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#dfcaa0] text-[11px] font-extrabold uppercase tracking-wider text-[#8f6f38] shadow-2xs">
+                                    <span class="px-2 py-0.5 rounded-full bg-[#8f6f38] text-white text-[10px]">Ch. 03</span>
+                                    <span>2023 • Breakthrough</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- STEP 02: Chapter 02 — Career (2022 – 2023) -->
+                        <div id="milestone-02" data-journey-order="2" data-journey-category="career" data-chapter-label="Chapter 02 — Digital Product & Project Lead" class="journey-milestone-row relative grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-0 pl-8 md:pl-0">
+                            <!-- Mobile Anchor Waypoint -->
+                            <button type="button" onclick="toggleJourneyTakeaways('milestone-02')" aria-label="Focus Chapter 02" class="journey-mobile-node md:hidden absolute left-1.5 top-6 w-4 h-4 rounded-full bg-[#3c3832] border-[3px] border-[#f3ead8] shadow-md z-20"></button>
+
+                            <!-- Left Side Chapter Waypoint Pill (Desktop) -->
+                            <div class="journey-side-badge journey-card-reveal hidden md:flex md:col-span-5 justify-end pr-6">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#dedad2] text-[11px] font-extrabold uppercase tracking-wider text-[#3c3832] shadow-2xs">
+                                    <span class="px-2 py-0.5 rounded-full bg-[#3c3832] text-[#f3ead8] text-[10px]">Ch. 02</span>
+                                    <span>2022 – 2023</span>
+                                </div>
+                            </div>
+
+                            <!-- Center Curved-Path Waypoint Node (Desktop) -->
+                            <div class="hidden md:flex md:col-span-2 justify-center items-center relative z-20">
+                                <button type="button" onclick="toggleJourneyTakeaways('milestone-02')" aria-label="Focus Chapter 02" class="journey-anchor-node w-4 h-4 rounded-full bg-[#3c3832] border-[3px] border-[#f3ead8] shadow-md"></button>
+                            </div>
+
+                            <!-- Compact Right Card -->
+                            <div class="journey-card-col journey-card-reveal md:col-span-5">
+                                <div onclick="toggleJourneyTakeaways('milestone-02')" class="glass-card journey-box-motion rounded-2xl p-4 sm:p-5 cursor-pointer select-none">
+                                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#8f6f38]">
+                                            <span class="md:hidden px-1.5 py-0.5 rounded-full bg-[#3c3832] text-[#f3ead8] text-[9px]">Ch. 02</span>
+                                            <i class="fa-solid fa-chess-queen"></i> Career
+                                        </span>
+                                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#efede9] text-[#3c3832]">2022 – 2023</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-base text-[#181614] leading-snug">Digital Product &amp; Project Lead</h3>
+                                    <p class="text-[11px] font-semibold text-[#8f6f38] mt-0.5">Cross-Functional Innovation Squad • Malaysia</p>
+                                    <p class="text-xs text-[#575249] mt-2 leading-relaxed line-clamp-2">
+                                        Directed cross-functional teams to deliver interactive web applications, design guidelines, and digital portals.
+                                    </p>
+
+                                    <!-- Compact Impact Badges & Inline Takeaways Toggle -->
+                                    <div class="mt-3 pt-2.5 border-t border-[#efede9] flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="px-2 py-0.5 rounded-md bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#181614]">8-Member Squad</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-[#f3ead8]/65 border border-[#dfcaa0] text-[10px] font-bold text-[#8f6f38]">100% On-Time</span>
+                                        </div>
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-bold text-[#3c3832] hover:text-[#8f6f38]">
+                                            <span class="journey-toggle-label">Takeaways</span>
+                                            <i class="fa-solid fa-chevron-down journey-chevron-icon text-[9px] text-[#8f6f38]"></i>
+                                        </span>
+                                    </div>
+
+                                    <!-- Expandable Leadership Reflection Drawer -->
+                                    <div class="journey-takeaways-drawer">
+                                        <div class="pt-2.5 border-t border-[#efede9] space-y-1.5">
+                                            <ul class="text-[11px] text-[#575249] space-y-1 list-disc pl-4">
+                                                <li>Established sprint rituals and component specs that cut front-end handoff time by 35%.</li>
+                                                <li>Aligned product discovery milestones with measurable user retention goals.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- BASE / START: Chapter 01 — Education (2019 – 2022) -->
+                        <div id="milestone-01" data-journey-order="1" data-journey-category="education" data-chapter-label="Chapter 01 — Academic Foundation (Start)" class="journey-milestone-row relative grid grid-cols-1 md:grid-cols-12 items-center gap-3 md:gap-0 pl-8 md:pl-0">
+                            <!-- Mobile Anchor Waypoint -->
+                            <button type="button" onclick="toggleJourneyTakeaways('milestone-01')" aria-label="Focus Chapter 01" class="journey-mobile-node md:hidden absolute left-1.5 top-6 w-4 h-4 rounded-full bg-[#575249] border-[3px] border-[#f3ead8] shadow-md z-20"></button>
+
+                            <!-- Compact Left Card -->
+                            <div class="journey-card-col journey-card-reveal md:col-span-5 order-2 md:order-1">
+                                <div onclick="toggleJourneyTakeaways('milestone-01')" class="glass-card journey-box-motion rounded-2xl p-4 sm:p-5 cursor-pointer select-none">
+                                    <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
+                                        <span class="inline-flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#8f6f38]">
+                                            <span class="md:hidden px-1.5 py-0.5 rounded-full bg-[#575249] text-white text-[9px]">Ch. 01</span>
+                                            <i class="fa-solid fa-graduation-cap"></i> Education
+                                        </span>
+                                        <span class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#efede9] text-[#3c3832]">2019 – 2022</span>
+                                    </div>
+                                    <h3 class="font-display font-bold text-base text-[#181614] leading-snug">Technology, Design &amp; Leadership Studies</h3>
+                                    <p class="text-[11px] font-semibold text-[#8f6f38] mt-0.5">Bachelor's Honors • HCI &amp; Computing</p>
+                                    <p class="text-xs text-[#575249] mt-2 leading-relaxed line-clamp-2">
+                                        Built a strong foundation in software development, human-computer interaction, and organizational leadership.
+                                    </p>
+
+                                    <!-- Compact Impact Badges & Inline Takeaways Toggle -->
+                                    <div class="mt-3 pt-2.5 border-t border-[#efede9] flex flex-wrap items-center justify-between gap-2">
+                                        <div class="flex flex-wrap items-center gap-1.5">
+                                            <span class="px-2 py-0.5 rounded-md bg-[#faf9f6] border border-[#dedad2] text-[10px] font-bold text-[#181614]">Dean's List</span>
+                                            <span class="px-2 py-0.5 rounded-md bg-[#f3ead8]/65 border border-[#dfcaa0] text-[10px] font-bold text-[#8f6f38]">Leadership Council</span>
+                                        </div>
+                                        <span class="inline-flex items-center gap-1 text-[10px] font-bold text-[#3c3832] hover:text-[#8f6f38]">
+                                            <span class="journey-toggle-label">Takeaways</span>
+                                            <i class="fa-solid fa-chevron-down journey-chevron-icon text-[9px] text-[#8f6f38]"></i>
+                                        </span>
+                                    </div>
+
+                                    <!-- Expandable Leadership Reflection Drawer -->
+                                    <div class="journey-takeaways-drawer">
+                                        <div class="pt-2.5 border-t border-[#efede9] space-y-1.5">
+                                            <ul class="text-[11px] text-[#575249] space-y-1 list-disc pl-4">
+                                                <li>Led the capstone HCI research project bridging accessible interfaces with full-stack code.</li>
+                                                <li>Organized inter-varsity design sprints and executive leadership workshops.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Center Curved-Path Waypoint Node (Desktop) -->
+                            <div class="hidden md:flex md:col-span-2 justify-center items-center relative z-20 order-2">
+                                <button type="button" onclick="toggleJourneyTakeaways('milestone-01')" aria-label="Focus Chapter 01" class="journey-anchor-node w-4 h-4 rounded-full bg-[#575249] border-[3px] border-[#f3ead8] shadow-md"></button>
+                            </div>
+
+                            <!-- Right Side Chapter Waypoint Pill (Desktop) -->
+                            <div class="journey-side-badge journey-card-reveal hidden md:flex md:col-span-5 justify-start pl-6 order-3">
+                                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-[#dedad2] text-[11px] font-extrabold uppercase tracking-wider text-[#3c3832] shadow-2xs">
+                                    <span class="px-2 py-0.5 rounded-full bg-[#575249] text-white text-[10px]">Ch. 01 • Start</span>
+                                    <span>2019 – 2022</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             PAGE 5: CONTACT (Direct Channels & Interactive Message Card)
+        ====================================================================== -->
+        <section id="page-contact" class="page-view">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
+                <!-- Contact Details -->
+                <div class="md:col-span-5 glass-card rounded-3xl p-6 sm:p-7 space-y-5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#f3ead8]/70 text-[#8f6f38] text-xs font-bold uppercase tracking-wider">
+                        <i class="fa-solid fa-paper-plane"></i> Connect
+                    </span>
+                    <h2 class="text-2xl font-display font-extrabold text-[#181614]">Let's Collaborate</h2>
+                    <!-- =================================================================
+                         [EDIT HERE 6: CONTACT DETAILS]
+                         Update your email address, LinkedIn URL, and GitHub URL below
+                    ================================================================== -->
+                    <div class="space-y-3 pt-2">
+                        <button onclick="copyEmail()" class="w-full p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-[#efede9] border border-[#dedad2] flex items-center gap-3 text-left transition-all">
+                            <span class="w-9 h-9 rounded-xl bg-[#161412] text-[#dfcaa0] flex items-center justify-center shrink-0">
+                                <i class="fa-regular fa-envelope"></i>
+                            </span>
+                            <div class="min-w-0">
+                                <p class="text-[11px] font-bold uppercase text-[#787166]">Email (Click to Copy)</p>
+                                <p class="text-xs font-bold text-[#181614] truncate">khalisah.aqilah@portfolio.com</p>
+                            </div>
+                        </button>
+
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="w-full p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-[#efede9] border border-[#dedad2] flex items-center gap-3 transition-all">
+                            <span class="w-9 h-9 rounded-xl bg-[#0A66C2] text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-linkedin-in"></i>
+                            </span>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase text-[#787166]">LinkedIn</p>
+                                <p class="text-xs font-bold text-[#181614]">Connect Professionally</p>
+                            </div>
+                        </a>
+
+                        <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-full p-3.5 rounded-2xl bg-[#faf9f6] hover:bg-[#efede9] border border-[#dedad2] flex items-center gap-3 transition-all">
+                            <span class="w-9 h-9 rounded-xl bg-[#161412] text-white flex items-center justify-center shrink-0">
+                                <i class="fa-brands fa-github"></i>
+                            </span>
+                            <div>
+                                <p class="text-[11px] font-bold uppercase text-[#787166]">GitHub</p>
+                                <p class="text-xs font-bold text-[#181614]">Explore Repositories</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Interactive Inquiry Form -->
+                <div class="md:col-span-7 glass-card rounded-3xl p-6 sm:p-8">
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-[#181614] mb-1.5">Your Name</label>
+                                <input type="text" required placeholder="Jane Doe" class="w-full px-4 py-2.5 rounded-xl bg-[#faf9f6] border border-[#dedad2] text-sm focus:outline-none focus:border-[#b89456]">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-[#181614] mb-1.5">Email Address</label>
+                                <input type="email" required placeholder="jane@company.com" class="w-full px-4 py-2.5 rounded-xl bg-[#faf9f6] border border-[#dedad2] text-sm focus:outline-none focus:border-[#b89456]">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-[#181614] mb-1.5">Subject</label>
+                            <input type="text" required placeholder="Leadership Role / Project Collaboration" class="w-full px-4 py-2.5 rounded-xl bg-[#faf9f6] border border-[#dedad2] text-sm focus:outline-none focus:border-[#b89456]">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-[#181614] mb-1.5">Message</label>
+                            <textarea rows="4" required placeholder="Tell me about your initiative or opportunity..." class="w-full px-4 py-2.5 rounded-xl bg-[#faf9f6] border border-[#dedad2] text-sm focus:outline-none focus:border-[#b89456]"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-[#23201d] to-[#161412] hover:from-[#3c3832] hover:to-[#23201d] text-white text-sm font-bold shadow-md transition-all flex items-center justify-center gap-2 border border-[#b89456]/40">
+                            <span>Send Message</span>
+                            <i class="fa-solid fa-paper-plane text-xs text-[#dfcaa0]"></i>
+                        </button>
+                    </form>
                 </div>
             </div>
         </section>
 
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
-    <footer class="border-t border-[#dedad2] bg-white/90 backdrop-blur-md py-6 text-center text-xs text-stone-600">
-        <div class="flex items-center justify-center gap-4 mb-2">
-            <a id="footer-linkedin-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-[#0A66C2] font-semibold transition-colors flex items-center gap-1">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-            </a>
-            <span class="text-stone-300">•</span>
-            <a id="footer-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-[#161412] font-semibold transition-colors flex items-center gap-1">
-                <i class="fa-brands fa-github"></i> GitHub
-            </a>
-        </div>
-        <p class="font-bold text-[#181614]">KHALISAH AQILAH BINTI MOHD AMIN</p>
-        <p class="mt-0.5 text-[#575249] font-medium">Executive Leadership e-Portfolio • Crafted with timeless confidence, clarity & trust</p>
-    </footer>
-
-    <!-- ==================== PROJECT DETAILS MODAL ==================== -->
-    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#181614]/45 backdrop-blur-sm">
-        <div class="glass-card bg-white/95 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-[#dedad2] relative animate-[pageFadeSlide_0.3s_ease]">
-            <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-10 h-10 rounded-2xl bg-[#efede9] hover:bg-[#161412] text-[#161412] hover:text-white flex items-center justify-center transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div id="modal-banner" class="h-40 rounded-2xl mb-6 flex items-center justify-center text-white text-5xl shadow-inner"></div>
-            <div class="flex items-center gap-2 mb-2">
-                <span id="modal-category" class="px-3 py-1 rounded-full bg-[#efede9] text-[#23201d] text-xs font-bold">Category</span>
-                <span id="modal-year" class="text-xs font-semibold text-stone-500">2025</span>
-            </div>
-            <h3 id="modal-title" class="text-2xl font-display font-extrabold text-[#181614] mb-3">Project Title</h3>
-            <p id="modal-desc" class="text-stone-600 text-sm sm:text-base leading-relaxed mb-5">Project description goes here.</p>
-            <div class="mb-6">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-stone-400 mb-2">Technologies & Skills</h4>
-                <div id="modal-tags" class="flex flex-wrap gap-2"></div>
-            </div>
-            <div class="flex justify-end gap-3">
-                <button onclick="closeProjectModal()" class="px-5 py-2.5 rounded-2xl bg-[#23201d] hover:bg-[#161412] text-white text-sm font-semibold transition-all">
-                    Close Preview
-                </button>
-            </div>
-        </div>
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed bottom-6 right-6 z-50 translate-y-20 opacity-0 pointer-events-none transition-all duration-300 bg-[#161412] text-[#f3ead8] border border-[#b89456]/60 px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-semibold">
+        <i class="fa-solid fa-circle-check text-[#dfcaa0]"></i>
+        <span id="toast-message">Copied to clipboard!</span>
     </div>
 
-    <!-- ==================== TOAST NOTIFICATION ==================== -->
-    <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="glass-card bg-[#161412]/95 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium border border-[#dfcaa0]/45">
-            <i class="fa-solid fa-circle-check text-[#f3ead8]"></i>
-            <span id="toast-msg">Updated!</span>
-        </div>
-    </div>
-
-    <!-- ==================== APPLICATION LOGIC ==================== -->
     <script>
-        // Default Portfolio Data
-        const defaultData = {
-            profile: {
-                name: "KHALISAH AQILAH BINTI MOHD AMIN",
-                role: "Creative Technologist, UI/UX Designer & Digital Innovator",
-                status: "Open to Opportunities",
-                location: "Kuala Lumpur, Malaysia",
-                email: "khalisah.aqilah@portfolio.com",
-                linkedin: "https://www.linkedin.com",
-                github: "https://github.com",
-                phone: "+60 12-345 6789",
-                bio: "I am KHALISAH AQILAH BINTI MOHD AMIN, a passionate creator who loves blending clean code with bright, human-centered design. Whether crafting interactive web applications, intuitive digital products, or engaging visual stories, I thrive on turning bold ideas into memorable experiences.",
-                image: "" // Left blank by default as requested
-            },
-            skills: [
-                { name: "Frontend Web Development", category: "Technical", level: 94, icon: "fa-code", accent: "from-[#575249] to-[#23201d]", desc: "HTML5, Modern CSS, Tailwind, JavaScript & React" },
-                { name: "UI / UX Interface Design", category: "Design", level: 92, icon: "fa-pen-nib", accent: "from-[#23201d] to-[#161412]", desc: "Wireframing, interactive prototypes & design systems" },
-                { name: "Interactive Motion & WebGL", category: "Design", level: 84, icon: "fa-wand-magic-sparkles", accent: "from-[#dfcaa0] to-[#8f6f38]", desc: "Micro-interactions, CSS animations & canvas graphics" },
-                { name: "Backend & API Integration", category: "Technical", level: 82, icon: "fa-server", accent: "from-[#3c3832] to-[#23201d]", desc: "Node.js, REST APIs, databases & cloud deployment" },
-                { name: "Figma & Adobe Creative Suite", category: "Tools", level: 95, icon: "fa-compass-drafting", accent: "from-[#b89456] to-[#23201d]", desc: "Visual branding, vector illustration & rapid prototyping" },
-                { name: "Git, GitHub & Agile Workflow", category: "Tools", level: 89, icon: "fa-code-branch", accent: "from-[#575249] to-[#161412]", desc: "Version control, CI/CD pipelines & team collaboration" }
-            ],
-            projects: [
-                {
-                    id: 1,
-                    title: "AzureFlow Analytics Dashboard",
-                    category: "Web App",
-                    year: "2026",
-                    icon: "fa-chart-line",
-                    gradient: "from-[#575249] via-[#23201d] to-[#161412]",
-                    desc: "A refined, real-time data visualization platform featuring interactive charts, live team metrics, and customizable glassmorphic widgets.",
-                    tags: ["JavaScript", "Tailwind CSS", "D3.js", "REST API"]
-                },
-                {
-                    id: 2,
-                    title: "Lumina Creative Studio Brand",
-                    category: "Design",
-                    year: "2025",
-                    icon: "fa-palette",
-                    gradient: "from-[#23201d] via-[#161412] to-[#8f6f38]",
-                    desc: "Complete visual identity, interactive website prototype, and component design system crafted for a digital innovation agency.",
-                    tags: ["UI/UX", "Figma", "Brand Identity", "Motion"]
-                },
-                {
-                    id: 3,
-                    title: "SkyPulse Sound & Mood Visualizer",
-                    category: "Creative",
-                    year: "2025",
-                    icon: "fa-wave-square",
-                    gradient: "from-[#3c3832] via-[#23201d] to-[#b89456]",
-                    desc: "An interactive browser-based generative art experience that transforms ambient audio frequencies into calm geometric waves.",
-                    tags: ["HTML5 Canvas", "Web Audio API", "Creative Coding"]
-                }
-            ],
-            journey: [
-                {
-                    chapter: "Chapter 04",
-                    year: "2025 — Present",
-                    title: "Lead Creative Developer",
-                    org: "BlueHorizon Digital Studio",
-                    type: "Career",
-                    icon: "fa-rocket",
-                    color: "sky",
-                    highlight: "Led 8+ flagship digital product launches",
-                    desc: "Spearheading interactive web experiences, mentoring junior designers, and building scalable frontend architectures for global clients."
-                },
-                {
-                    chapter: "Chapter 03",
-                    year: "2023 — 2025",
-                    title: "Frontend & UI/UX Engineer",
-                    org: "NovaTech Solutions",
-                    type: "Career",
-                    icon: "fa-laptop-code",
-                    color: "indigo",
-                    highlight: "+42% user engagement across redesigned apps",
-                    desc: "Designed and shipped 15+ responsive web applications, elevating usability and accessibility through human-centered design systems."
-                },
-                {
-                    chapter: "Chapter 02",
-                    year: "2022",
-                    title: "National Innovation Hackathon Winner",
-                    org: "1st Place — Best User Experience",
-                    type: "Achievement",
-                    icon: "fa-trophy",
-                    color: "rose",
-                    highlight: "Champion out of 120+ competing teams",
-                    desc: "Built an accessible smart-city navigation prototype in 48 hours, winning top honors for visual clarity and real-time usability."
-                },
-                {
-                    chapter: "Chapter 01",
-                    year: "2019 — 2023",
-                    title: "B.Sc. (Hons) in Computer Science & Interactive Media",
-                    org: "University of Technology",
-                    type: "Education",
-                    icon: "fa-graduation-cap",
-                    color: "amber",
-                    highlight: "First-Class Honors • Dean's List Awardee",
-                    desc: "Graduated with First-Class Honors. Specialized in Human-Computer Interaction, Web Technologies, and Digital Design."
-                }
-            ]
-        };
+        // Animate Skill Progress Meters
+        function animateSkillsVisuals() {
+            document.querySelectorAll('.skill-meter-fill').forEach(bar => {
+                const target = bar.getAttribute('data-target-width') || '0%';
+                bar.style.width = '0%';
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        bar.style.width = target;
+                    }, 70);
+                });
+            });
+        }
 
-        // Load saved data from localStorage or fallback to defaultData (v3 key)
-        let portfolioData = JSON.parse(localStorage.getItem('blue_eportfolio_v3')) || JSON.parse(JSON.stringify(defaultData));
+        // Interactive Category Filter for Compact Skills Grid
+        function filterSkills(category, btnEl) {
+            document.querySelectorAll('.skill-filter-pill').forEach(pill => {
+                pill.classList.remove('active');
+            });
+            if (btnEl) {
+                btnEl.classList.add('active');
+            }
 
-        function saveData() {
-            try {
-                localStorage.setItem('blue_eportfolio_v3', JSON.stringify(portfolioData));
-            } catch (e) {
-                console.warn('Storage quota exceeded or unavailable', e);
+            const cards = document.querySelectorAll('.skill-card-item');
+            cards.forEach(card => {
+                const cardCat = card.getAttribute('data-skill-category');
+                if (category === 'all' || cardCat === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+            animateSkillsVisuals();
+        }
+
+        // Dynamic Curved Broken-String Path Generator for Journey Timeline (Bottom-to-Top Ascending)
+        // Dynamic Curved Broken-String Path Generator for Journey Timeline (Exact Node-to-Node Center Alignment)
+        function updateJourneyCurvePath() {
+            const timeline = document.getElementById('journey-timeline');
+            const svg = document.getElementById('journey-curve-svg');
+            const pathEl = document.getElementById('dynamicJourneyCurvePath');
+            const glowPathEl = document.getElementById('dynamicJourneyGlowPath');
+            const beadEl = document.getElementById('journey-curve-bead');
+            if (!timeline || !svg || !pathEl) return;
+
+            const timelineRect = timeline.getBoundingClientRect();
+            if (timelineRect.width === 0 || timelineRect.height === 0) return;
+
+            svg.setAttribute('viewBox', `0 0 ${timelineRect.width} ${timelineRect.height}`);
+
+            const isDesktop = window.innerWidth >= 768;
+            // Reverse DOM order so the curve begins at the bottom milestone (Chapter 01) and rises upward to the top (Chapter 04)
+            const visibleRows = Array.from(document.querySelectorAll('.journey-milestone-row'))
+                .filter(row => !row.classList.contains('hidden'))
+                .reverse();
+
+            if (visibleRows.length === 0) {
+                pathEl.setAttribute('d', '');
+                if (glowPathEl) glowPathEl.setAttribute('d', '');
+                if (beadEl) beadEl.style.display = 'none';
+                return;
+            }
+
+            const points = visibleRows.map(row => {
+                const anchor = isDesktop
+                    ? row.querySelector('.journey-anchor-node')
+                    : row.querySelector('.journey-mobile-node');
+                const rect = (anchor || row).getBoundingClientRect();
+                return {
+                    x: Math.round((rect.left - timelineRect.left + rect.width / 2) * 10) / 10,
+                    y: Math.round((rect.top - timelineRect.top + rect.height / 2) * 10) / 10
+                };
+            });
+
+            let d = '';
+            const swing = isDesktop ? Math.min(92, timelineRect.width * 0.11) : 14;
+
+            if (points.length === 1) {
+                const p = points[0];
+                const botY = Math.min(timelineRect.height - 8, p.y + 58);
+                const topY = Math.max(8, p.y - 58);
+                d = `M ${p.x} ${botY} Q ${p.x + swing} ${(botY + p.y) / 2}, ${p.x} ${p.y} Q ${p.x - swing} ${(p.y + topY) / 2}, ${p.x} ${topY}`;
+            } else {
+                d = `M ${points[0].x} ${points[0].y}`;
+                for (let i = 0; i < points.length - 1; i++) {
+                    const p1 = points[i];
+                    const p2 = points[i + 1];
+                    const dir = i % 2 === 0 ? 1 : -1;
+                    const midX = (p1.x + p2.x) / 2 + dir * swing;
+                    const midY = (p1.y + p2.y) / 2;
+                    d += ` Q ${midX} ${midY}, ${p2.x} ${p2.y}`;
+                }
+            }
+
+            pathEl.setAttribute('d', d);
+            if (glowPathEl) glowPathEl.setAttribute('d', d);
+            if (beadEl) beadEl.style.display = '';
+        }
+
+        // Update Active Chapter Indicator & Quick Jump Chip Highlight
+        function setActiveJourneyChapter(milestoneId) {
+            const row = document.getElementById(milestoneId);
+            const labelEl = document.getElementById('journey-active-chapter-label');
+            if (row && labelEl) {
+                labelEl.textContent = row.getAttribute('data-chapter-label') || 'Chapter 04 — Creative Technologist (Summit)';
             }
         }
 
-        // ==================== NAVIGATION & ROUTING ====================
+        // Expand / Collapse Leadership Takeaways Drawer inside a Milestone Card
+        function toggleJourneyTakeaways(milestoneId) {
+            const row = document.getElementById(milestoneId);
+            if (!row) return;
+
+            const willExpand = !row.classList.contains('is-expanded');
+            row.classList.toggle('is-expanded', willExpand);
+
+            const toggleLabel = row.querySelector('.journey-toggle-label');
+            if (toggleLabel) {
+                toggleLabel.textContent = willExpand ? 'Hide' : 'Takeaways';
+            }
+
+            setActiveJourneyChapter(milestoneId);
+
+            // Recalculate curved broken-string SVG continuously during drawer height transition
+            let frame = 0;
+            function syncCurveDuringTransition() {
+                updateJourneyCurvePath();
+                frame++;
+                if (frame < 24) {
+                    requestAnimationFrame(syncCurveDuringTransition);
+                }
+            }
+            requestAnimationFrame(syncCurveDuringTransition);
+        }
+
+        // Smoothly Jump to a Milestone & Open Its Leadership Takeaways
+        function jumpToMilestone(milestoneId) {
+            const row = document.getElementById(milestoneId);
+            if (!row) return;
+
+            // If currently filtered out, reset to 'all' first
+            if (row.classList.contains('hidden')) {
+                const allPill = document.querySelector('[data-journey-filter="all"]');
+                filterJourney('all', allPill);
+            }
+
+            setActiveJourneyChapter(milestoneId);
+            if (!row.classList.contains('is-expanded')) {
+                toggleJourneyTakeaways(milestoneId);
+            }
+
+            row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Sync Live Milestone Count Badges on Filter Pills
+        function syncJourneyFilterCounts() {
+            const rows = Array.from(document.querySelectorAll('.journey-milestone-row'));
+            const counts = { all: rows.length, career: 0, achievements: 0, education: 0 };
+            rows.forEach(row => {
+                const cat = row.getAttribute('data-journey-category');
+                if (counts[cat] !== undefined) counts[cat]++;
+            });
+            Object.keys(counts).forEach(key => {
+                const badge = document.getElementById('journey-count-' + key);
+                if (badge) badge.textContent = counts[key];
+            });
+        }
+
+        // Interactive Category Filter for Journey Map (Staggers Reveal Bottom-to-Top)
+        function filterJourney(category, btnEl) {
+            document.querySelectorAll('.journey-filter-pill').forEach(pill => {
+                pill.classList.remove('active');
+            });
+            if (btnEl) {
+                btnEl.classList.add('active');
+            }
+
+            const rows = Array.from(document.querySelectorAll('.journey-milestone-row'));
+            const matchingRows = [];
+
+            rows.forEach(row => {
+                const rowCat = row.getAttribute('data-journey-category');
+                const matches = category === 'all' || rowCat === category;
+
+                if (matches) {
+                    row.classList.remove('hidden');
+                    matchingRows.push(row);
+                } else {
+                    row.classList.add('hidden');
+                    row.classList.remove('is-visible');
+                }
+            });
+
+            // Alternate left/right desktop alignment and animate reveal from bottom (Chapter 01) upward
+            const totalVisible = matchingRows.length;
+            matchingRows.forEach((row, idx) => {
+                const sideBadge = row.querySelector('.journey-side-badge');
+                const cardCol = row.querySelector('.journey-card-col');
+                const anchorCol = row.querySelector('.journey-anchor-node')?.parentElement;
+                const isEven = idx % 2 === 0;
+
+                if (sideBadge && cardCol && anchorCol) {
+                    if (isEven) {
+                        sideBadge.classList.remove('justify-start', 'pl-6', 'order-3');
+                        sideBadge.classList.add('justify-end', 'pr-6');
+                        anchorCol.classList.remove('order-2');
+                        cardCol.classList.remove('order-2', 'md:order-1');
+                    } else {
+                        sideBadge.classList.remove('justify-end', 'pr-6');
+                        sideBadge.classList.add('justify-start', 'pl-6', 'order-3');
+                        anchorCol.classList.add('order-2');
+                        cardCol.classList.add('order-2', 'md:order-1');
+                    }
+                }
+
+                row.classList.remove('is-visible');
+                const bottomUpOrder = totalVisible - 1 - idx;
+                setTimeout(() => row.classList.add('is-visible'), bottomUpOrder * 110);
+            });
+
+            if (matchingRows.length > 0) {
+                setActiveJourneyChapter(matchingRows[0].id);
+            }
+
+            requestAnimationFrame(() => {
+                updateJourneyCurvePath();
+                setTimeout(updateJourneyCurvePath, 160);
+            });
+        }
+
+        // Keep SVG curve synchronized whenever timeline layout or fonts settle
+        if (typeof ResizeObserver !== 'undefined') {
+            const journeyListEl = document.getElementById('journey-milestones-list');
+            if (journeyListEl) {
+                const journeyResizeObserver = new ResizeObserver(() => {
+                    const journeyPage = document.getElementById('page-journey');
+                    if (journeyPage && journeyPage.classList.contains('active')) {
+                        updateJourneyCurvePath();
+                    }
+                });
+                journeyResizeObserver.observe(journeyListEl);
+            }
+        }
+
+        // Multi-Page Tab Navigation
         function navigateTo(pageId) {
-            // Update page views
             document.querySelectorAll('.page-view').forEach(section => {
                 section.classList.remove('active');
             });
-            const target = document.getElementById(`page-${pageId}`);
-            if (target) {
-                target.classList.add('active');
-            }
-
-            // Re-trigger scroll reveal animations when entering Journey
-            if (pageId === 'journey') {
-                setTimeout(() => observePopUpElements('.journey-item-reveal'), 40);
-            }
-
-            // Update active nav tab styling
             document.querySelectorAll('.nav-tab').forEach(tab => {
-                tab.classList.remove('active', 'bg-white', 'text-[#161412]', 'shadow-xs');
-                tab.classList.add('text-[#3c3832]/80', 'hover:text-[#161412]');
+                tab.classList.remove('active');
             });
-            const activeTab = document.getElementById(`tab-${pageId}`);
-            if (activeTab) {
-                activeTab.classList.add('active', 'bg-white', 'text-[#161412]', 'shadow-xs');
-                activeTab.classList.remove('text-[#3c3832]/80', 'hover:text-[#161412]');
+
+            const targetSection = document.getElementById('page-' + pageId);
+            const targetTab = document.getElementById('tab-' + pageId);
+
+            if (targetSection) targetSection.classList.add('active');
+            if (targetTab) targetTab.classList.add('active');
+
+            if (pageId === 'skills') {
+                animateSkillsVisuals();
+            }
+
+            if (pageId === 'journey') {
+                syncJourneyFilterCounts();
+                const activeJourneyBtn = document.querySelector('.journey-filter-pill.active');
+                const activeCat = activeJourneyBtn ? activeJourneyBtn.getAttribute('data-journey-filter') : 'all';
+                filterJourney(activeCat, activeJourneyBtn);
             }
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // ==================== RENDER PROFILE ====================
-        function renderProfile() {
-            const p = portfolioData.profile;
-            document.getElementById('profile-name').textContent = p.name;
-            document.getElementById('profile-role').textContent = p.role;
-            document.getElementById('profile-status').textContent = p.status;
-            document.getElementById('profile-location').innerHTML = `<i class="fa-solid fa-location-dot text-[#b89456] mr-1"></i> ${p.location}`;
-            document.getElementById('profile-bio').textContent = p.bio;
-            document.getElementById('profile-email-display').textContent = p.email;
-            document.getElementById('contact-email-text').textContent = p.email;
-            document.getElementById('contact-phone-text').textContent = p.phone || '+60 12-345 6789';
-            document.getElementById('contact-location-text').textContent = p.location;
-
-            const linkedinUrl = p.linkedin || 'https://www.linkedin.com';
-            const githubUrl = p.github || 'https://github.com';
-            document.getElementById('home-linkedin-link').href = linkedinUrl;
-            document.getElementById('home-github-link').href = githubUrl;
-            document.getElementById('contact-linkedin-link').href = linkedinUrl;
-            document.getElementById('contact-github-link').href = githubUrl;
-            document.getElementById('footer-linkedin-link').href = linkedinUrl;
-            document.getElementById('footer-github-link').href = githubUrl;
-
-            const imgEl = document.getElementById('profile-image');
-            const blankFrameEl = document.getElementById('blank-photo-frame');
-            if (p.image && p.image.trim() !== '') {
-                imgEl.src = p.image;
-                imgEl.classList.remove('hidden');
-                blankFrameEl.classList.add('hidden');
-            } else {
-                imgEl.src = '';
-                imgEl.classList.add('hidden');
-                blankFrameEl.classList.remove('hidden');
+        window.addEventListener('resize', () => {
+            const journeyPage = document.getElementById('page-journey');
+            if (journeyPage && journeyPage.classList.contains('active')) {
+                updateJourneyCurvePath();
             }
+        });
 
-            const initials = p.name.split(' ').filter(Boolean).map(n => n[0]).slice(0, 2).join('').toUpperCase() || 'KA';
-            document.getElementById('nav-initials').textContent = initials;
+        // Toast Helper
+        function showToast(message) {
+            const toast = document.getElementById('toast-banner');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
         }
 
-        // ==================== RENDER SKILLS ====================
-        let currentSkillFilter = 'all';
-        function renderSkills(filter = currentSkillFilter) {
-            currentSkillFilter = filter;
-            const grid = document.getElementById('skills-grid');
-            const filtered = filter === 'all'
-                ? portfolioData.skills
-                : portfolioData.skills.filter(s => s.category === filter);
-
-            grid.innerHTML = filtered.map((skill) => `
-                <div class="glass-card rounded-3xl p-6 hover:-translate-y-1.5 transition-all duration-300 group">
-                    <div class="flex items-start justify-between mb-4">
-                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${skill.accent || 'from-[#575249] to-[#161412]'} text-white flex items-center justify-center text-lg shadow-md transition-transform group-hover:scale-105">
-                            <i class="fa-solid ${skill.icon || 'fa-star'}"></i>
-                        </div>
-                        <span class="px-3 py-1 rounded-full bg-[#efede9] text-[#23201d] text-xs font-bold border border-[#dedad2]">
-                            ${skill.category}
-                        </span>
-                    </div>
-                    <h3 class="text-lg font-display font-bold text-[#181614] mb-1">${skill.name}</h3>
-                    <p class="text-xs text-stone-500 mb-4 leading-relaxed">${skill.desc}</p>
-                    <div class="space-y-1.5">
-                        <div class="flex justify-between text-xs font-bold">
-                            <span class="text-stone-500">Proficiency</span>
-                            <span class="text-[#8f6f38]">${skill.level}%</span>
-                        </div>
-                        <div class="w-full h-2.5 rounded-full bg-[#efede9] overflow-hidden">
-                            <div class="h-full rounded-full bg-gradient-to-r ${skill.accent || 'from-[#575249] to-[#161412]'} transition-all duration-700" style="width: ${skill.level}%"></div>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function filterSkills(category) {
-            document.querySelectorAll('.skill-filter-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#161412]', 'text-white', 'shadow-md', 'shadow-[#161412]/15');
-                btn.classList.add('bg-white/95', 'text-stone-700', 'border', 'border-[#dedad2]');
-            });
-            event.currentTarget.classList.add('active', 'bg-[#161412]', 'text-white', 'shadow-md', 'shadow-[#161412]/15');
-            event.currentTarget.classList.remove('bg-white/95', 'text-stone-700', 'border', 'border-[#dedad2]');
-            renderSkills(category);
-        }
-
-        // ==================== RENDER PROJECTS ====================
-        let currentProjectFilter = 'all';
-        function renderProjects(filter = currentProjectFilter) {
-            currentProjectFilter = filter;
-            const grid = document.getElementById('projects-grid');
-            const filtered = filter === 'all'
-                ? portfolioData.projects
-                : portfolioData.projects.filter(p => p.category === filter);
-
-            grid.innerHTML = filtered.map((proj) => `
-                <div onclick="openProjectModal(${proj.id})" class="project-box-motion glass-card rounded-2xl overflow-hidden cursor-pointer group flex flex-col">
-                    <div class="h-28 bg-gradient-to-br ${proj.gradient || 'from-[#575249] to-[#161412]'} flex items-center justify-center text-white text-3xl relative overflow-hidden">
-                        <div class="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                        <i class="fa-solid ${proj.icon || 'fa-folder-open'} transition-transform duration-300 group-hover:scale-110"></i>
-                        <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/30 backdrop-blur-md text-white text-[10px] font-bold">
-                            ${proj.year}
-                        </span>
-                    </div>
-                    <div class="p-4 flex-1 flex flex-col">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-[#8f6f38] mb-0.5">${proj.category}</span>
-                        <h3 class="text-sm font-display font-bold text-[#181614] group-hover:text-[#3c3832] transition-colors mb-1.5 line-clamp-1">${proj.title}</h3>
-                        <p class="text-xs text-stone-600 line-clamp-2 mb-3 flex-1 leading-relaxed">${proj.desc}</p>
-                        <div class="flex flex-wrap gap-1 mb-3">
-                            ${proj.tags.slice(0, 3).map(tag => `<span class="px-2 py-0.5 rounded-md bg-[#faf9f6] text-[#23201d] text-[10px] font-semibold border border-[#dedad2]">${tag}</span>`).join('')}
-                        </div>
-                        <div class="pt-2 border-t border-[#dedad2]/80 flex items-center justify-between text-[11px] font-bold text-[#23201d]">
-                            <span>View Details</span>
-                            <i class="fa-solid fa-arrow-up-right-from-square transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"></i>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function filterProjects(category) {
-            document.querySelectorAll('.project-filter-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#161412]', 'text-white', 'shadow-md', 'shadow-[#161412]/15');
-                btn.classList.add('bg-white/95', 'text-stone-700', 'border', 'border-[#dedad2]');
-            });
-            event.currentTarget.classList.add('active', 'bg-[#161412]', 'text-white', 'shadow-md', 'shadow-[#161412]/15');
-            event.currentTarget.classList.remove('bg-white/95', 'text-stone-700', 'border', 'border-[#dedad2]');
-            renderProjects(category);
-        }
-
-        // ==================== RENDER JOURNEY ====================
-        let currentJourneyFilter = 'all';
-        function renderJourney(filter = currentJourneyFilter) {
-            currentJourneyFilter = filter;
-            const container = document.getElementById('journey-timeline');
-            const filtered = filter === 'all'
-                ? portfolioData.journey
-                : portfolioData.journey.filter(item => item.type === filter);
-
-            const colorStyles = {
-                sky: { badge: 'bg-[#faf9f6] text-[#23201d] border-[#c4beb3]', node: 'from-[#575249] to-[#23201d]', accent: 'text-[#3c3832]' },
-                indigo: { badge: 'bg-[#f3f1ec] text-[#161412] border-[#b5aea1]', node: 'from-[#23201d] to-[#161412]', accent: 'text-[#161412]' },
-                rose: { badge: 'bg-[#fbf7ef] text-[#8f6f38] border-[#dfcaa0]', node: 'from-[#dfcaa0] to-[#8f6f38]', accent: 'text-[#8f6f38]' },
-                amber: { badge: 'bg-[#efede9] text-[#23201d] border-[#c4beb3]', node: 'from-[#3c3832] to-[#161412]', accent: 'text-[#23201d]' }
-            };
-
-            container.innerHTML = filtered.map((item, idx) => {
-                const style = colorStyles[item.color] || colorStyles.sky;
-                const isEven = idx % 2 === 0;
-                return `
-                    <div class="journey-item-reveal relative flex flex-col md:flex-row items-center ${isEven ? 'md:justify-start' : 'md:justify-end'}">
-                        <div class="journey-box-motion glass-card rounded-2xl p-4 sm:p-5 w-full md:w-[46%] relative">
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider border ${style.badge}">
-                                    ${item.chapter || `Step 0${idx + 1}`} • ${item.type}
-                                </span>
-                                <span class="text-[11px] font-bold text-stone-500">${item.year}</span>
-                            </div>
-                            <h3 class="text-base font-display font-bold text-[#181614] mb-0.5">${item.title}</h3>
-                            <p class="text-xs font-semibold ${style.accent} mb-2">${item.org}</p>
-                            <p class="text-xs text-stone-600 leading-relaxed mb-3">${item.desc}</p>
-                            ${item.highlight ? `
-                                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/95 border border-[#dedad2] text-[11px] font-bold text-[#161412]">
-                                    <i class="fa-solid fa-sparkles text-[#b89456] text-[10px]"></i>
-                                    <span>${item.highlight}</span>
-                                </div>
-                            ` : ''}
-                        </div>
-                        <div class="hidden md:flex absolute left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br ${style.node} text-white items-center justify-center shadow-lg journey-node-glow border-2 border-white z-10">
-                            <i class="fa-solid ${item.icon || 'fa-star'} text-xs"></i>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            observePopUpElements('.journey-item-reveal');
-        }
-
-        function filterJourney(type) {
-            document.querySelectorAll('.journey-filter-btn').forEach(btn => {
-                btn.classList.remove('active', 'bg-[#161412]', 'text-white', 'shadow-sm');
-                btn.classList.add('bg-white/95');
-            });
-            event.currentTarget.classList.add('active', 'bg-[#161412]', 'text-white', 'shadow-sm');
-            event.currentTarget.classList.remove('bg-white/95');
-            renderJourney(type);
-        }
-
-        function observePopUpElements(selector) {
-            const items = document.querySelectorAll(selector);
-            if (!('IntersectionObserver' in window)) {
-                items.forEach(el => el.classList.add('is-visible'));
-                return;
-            }
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('is-visible');
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.12 });
-            items.forEach(el => observer.observe(el));
-        }
-
-        // ==================== MODALS, CONTACT & CUSTOMIZER ====================
-        function openProjectModal(projectId) {
-            const proj = portfolioData.projects.find(p => p.id === projectId);
-            if (!proj) return;
-            const modal = document.getElementById('project-modal');
-            const banner = document.getElementById('modal-banner');
-            banner.className = `h-40 rounded-2xl mb-6 flex items-center justify-center text-white text-5xl shadow-inner bg-gradient-to-br ${proj.gradient || 'from-[#575249] to-[#161412]'}`;
-            banner.innerHTML = `<i class="fa-solid ${proj.icon || 'fa-folder-open'}"></i>`;
-            document.getElementById('modal-category').textContent = proj.category;
-            document.getElementById('modal-year').textContent = proj.year;
-            document.getElementById('modal-title').textContent = proj.title;
-            document.getElementById('modal-desc').textContent = proj.desc;
-            document.getElementById('modal-tags').innerHTML = proj.tags.map(t =>
-                `<span class="px-3 py-1 rounded-xl bg-[#faf9f6] text-[#23201d] text-xs font-semibold border border-[#dedad2]">${t}</span>`
-            ).join('');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeProjectModal() {
-            const modal = document.getElementById('project-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function handleImageUpload(e) {
-            const file = e.target.files && e.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = function (evt) {
-                portfolioData.profile.image = evt.target.result;
-                saveData();
-                renderProfile();
-                showToast('Portrait photo updated!');
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function handleContactSubmit(e) {
-            e.preventDefault();
-            const sender = document.getElementById('sender-name').value.trim();
-            e.target.reset();
-            showToast(`Thank you ${sender}! Your message has been sent.`);
-        }
-
+        // Copy Email Address (iFrame-safe fallback included)
         function copyEmail() {
-            const email = portfolioData.profile.email;
+            const email = document.getElementById('profile-email-display').textContent.trim();
             const tempInput = document.createElement('input');
             tempInput.value = email;
             document.body.appendChild(tempInput);
             tempInput.select();
             try {
                 document.execCommand('copy');
-                showToast(`Copied: ${email}`);
+                showToast('Email copied: ' + email);
             } catch (err) {
-                showToast(`Email: ${email}`);
+                showToast('Email: ' + email);
             }
             document.body.removeChild(tempInput);
         }
 
-        let toastTimer = null;
-        function showToast(msg) {
-            const toast = document.getElementById('toast');
-            const toastMsg = document.getElementById('toast-msg');
-            if (!toast || !toastMsg) return;
-            toastMsg.textContent = msg;
-            toast.classList.remove('translate-y-24', 'opacity-0');
-            toast.classList.add('translate-y-0', 'opacity-100');
-            clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                toast.classList.add('translate-y-24', 'opacity-0');
-                toast.classList.remove('translate-y-0', 'opacity-100');
-            }, 3000);
+        // Contact Form Submission Feedback
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            event.target.reset();
+            showToast('Message sent! Thank you for reaching out.');
         }
 
-        function renderAll() {
-            renderProfile();
-            renderSkills();
-            renderProjects();
-            renderJourney();
-        }
-
-        // ==================== INTERACTIVE CONSTELLATION & CLICK RIPPLE CANVAS ====================
-        function initCreativeCanvas() {
+        // Subtle Executive Constellation Canvas
+        (function initNetworkCanvas() {
             const canvas = document.getElementById('particle-canvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            let width = canvas.width = window.innerWidth;
-            let height = canvas.height = window.innerHeight;
+            let width, height, nodes;
 
-            const mouse = { x: -9999, y: -9999 };
-            const ripples = [];
-            const shapes = ['circle', 'diamond', 'ring'];
-            const particleCount = Math.min(48, Math.max(22, Math.floor((width * height) / 28000)));
-            const particles = Array.from({ length: particleCount }, (_, i) => ({
-                x: Math.random() * width,
-                y: Math.random() * height,
-                vx: (Math.random() - 0.5) * 0.45,
-                vy: (Math.random() - 0.5) * 0.45,
-                size: 2.2 + Math.random() * 2.8,
-                phase: Math.random() * Math.PI * 2,
-                shape: shapes[i % shapes.length]
-            }));
-
-            window.addEventListener('resize', () => {
+            function resize() {
                 width = canvas.width = window.innerWidth;
                 height = canvas.height = window.innerHeight;
-            });
+                const count = Math.min(34, Math.floor((width * height) / 42000));
+                nodes = Array.from({ length: count }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    r: Math.random() * 1.8 + 1.2,
+                    gold: Math.random() > 0.55
+                }));
+            }
 
-            window.addEventListener('mousemove', (e) => {
-                mouse.x = e.clientX;
-                mouse.y = e.clientY;
-            });
-
-            window.addEventListener('mouseleave', () => {
-                mouse.x = -9999;
-                mouse.y = -9999;
-            });
-
-            window.addEventListener('click', (e) => {
-                ripples.push({ x: e.clientX, y: e.clientY, radius: 6, alpha: 0.45 });
-            });
-
-            function animate() {
+            function draw() {
                 ctx.clearRect(0, 0, width, height);
-                const nodeColor = 'rgba(60, 56, 50, 0.34)';
-                const lineRgb = '60, 56, 50';
+                for (let i = 0; i < nodes.length; i++) {
+                    const a = nodes[i];
+                    a.x += a.vx;
+                    a.y += a.vy;
+                    if (a.x < 0 || a.x > width) a.vx *= -1;
+                    if (a.y < 0 || a.y > height) a.vy *= -1;
 
-                // Draw click ripples
-                for (let i = ripples.length - 1; i >= 0; i--) {
-                    const r = ripples[i];
-                    r.radius += 2.6;
-                    r.alpha *= 0.96;
-                    ctx.beginPath();
-                    ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
-                    ctx.strokeStyle = `rgba(${lineRgb}, ${r.alpha})`;
-                    ctx.lineWidth = 1.5;
-                    ctx.stroke();
-                    if (r.alpha < 0.02) ripples.splice(i, 1);
-                }
-
-                // Update and draw particles
-                for (let i = 0; i < particles.length; i++) {
-                    const p = particles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.phase += 0.03;
-
-                    if (p.x < 0 || p.x > width) p.vx *= -1;
-                    if (p.y < 0 || p.y > height) p.vy *= -1;
-
-                    const pulse = p.size + Math.sin(p.phase) * 0.7;
-                    ctx.fillStyle = nodeColor;
-                    ctx.strokeStyle = nodeColor;
-                    ctx.lineWidth = 1.2;
-
-                    if (p.shape === 'diamond') {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y - pulse * 1.3);
-                        ctx.lineTo(p.x + pulse * 1.3, p.y);
-                        ctx.lineTo(p.x, p.y + pulse * 1.3);
-                        ctx.lineTo(p.x - pulse * 1.3, p.y);
-                        ctx.closePath();
-                        ctx.fill();
-                    } else if (p.shape === 'ring') {
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, pulse * 1.3, 0, Math.PI * 2);
-                        ctx.stroke();
-                    } else {
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, pulse, 0, Math.PI * 2);
-                        ctx.fill();
-                    }
-
-                    // Connect nearby nodes
-                    for (let j = i + 1; j < particles.length; j++) {
-                        const q = particles[j];
-                        const dist = Math.hypot(p.x - q.x, p.y - q.y);
-                        if (dist < 130) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const b = nodes[j];
+                        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+                        if (dist < 155) {
                             ctx.beginPath();
-                            ctx.moveTo(p.x, p.y);
-                            ctx.lineTo(q.x, q.y);
-                            ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - dist / 130) * 0.22})`;
+                            ctx.moveTo(a.x, a.y);
+                            ctx.lineTo(b.x, b.y);
+                            ctx.strokeStyle = `rgba(184, 148, 86, ${(1 - dist / 155) * 0.16})`;
                             ctx.lineWidth = 1;
                             ctx.stroke();
                         }
                     }
 
-                    // Connect to mouse pointer
-                    const mDist = Math.hypot(p.x - mouse.x, p.y - mouse.y);
-                    if (mDist < 160) {
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(mouse.x, mouse.y);
-                        ctx.strokeStyle = `rgba(${lineRgb}, ${(1 - mDist / 160) * 0.35})`;
-                        ctx.lineWidth = 1.2;
-                        ctx.stroke();
-                    }
+                    ctx.beginPath();
+                    ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+                    ctx.fillStyle = a.gold ? 'rgba(184, 148, 86, 0.45)' : 'rgba(60, 56, 50, 0.25)';
+                    ctx.fill();
                 }
-
-                requestAnimationFrame(animate);
+                requestAnimationFrame(draw);
             }
 
-            animate();
-        }
-
-        // ==================== INITIALIZE APPLICATION ====================
-        window.addEventListener('DOMContentLoaded', () => {
-            renderAll();
-            navigateTo('home');
-            initCreativeCanvas();
-        });
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
     </script>
 </body>
 </html>
