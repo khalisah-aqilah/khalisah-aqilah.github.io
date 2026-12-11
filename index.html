@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>e-Portfolio Khalisah Aqilah</title>
+    <title>e-Portfolio — Khalisah Aqilah</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -111,60 +111,6 @@
             border-radius: 9999px;
             background: linear-gradient(90deg, #161412, #b89456);
         }
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        /* Signature Executive Leadership Palette: Deep Midnight Navy, Champagne-Rose Gold & Alabaster Silk */
-        body {
-            font-family: 'Inter', sans-serif;
-            background: linear-gradient(135deg, #f5f7fb 0%, #eef2f8 48%, #f4efe9 82%, #edf2f9 100%);
-            min-height: 100vh;
-            overflow-x: hidden;
-            color: #141e30;
-        }
-
-        h1, h2, h3, h4, .font-display {
-            font-family: 'Plus Jakarta Sans', 'sans-serif';
-        }
-
-        /* Authoritative Alabaster & Midnight-Tinted Glass Card */
-        .glass-card {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(22px);
-            -webkit-backdrop-filter: blur(22px);
-            border: 1px solid rgba(199, 214, 234, 0.75);
-            box-shadow: 0 14px 34px -10px rgba(18, 29, 51, 0.14), 0 4px 12px -2px rgba(192, 135, 107, 0.08);
-            transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
-        }
-
-        /* Commanding Midnight Navy & Champagne-Rose Gold Oval Header Pill */
-        .glass-nav-pill {
-            background: rgba(248, 250, 253, 0.95);
-            backdrop-filter: blur(24px);
-            -webkit-backdrop-filter: blur(24px);
-            border: 1.5px solid rgba(156, 182, 216, 0.65);
-            box-shadow: 0 12px 28px -8px rgba(18, 29, 51, 0.22);
-            transition: background 0.35s ease, border-color 0.35s ease;
-        }
-
-        .nav-tab.active {
-            position: relative;
-        }
-        .nav-tab.active::after {
-            content: '';
-            position: absolute;
-            bottom: 3px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 16px;
-            height: 2.5px;
-            border-radius: 9999px;
-            background: linear-gradient(90deg, #1a2946, #c0876b);
-        }
 
         /* Open Multi-Page View Transition Animation */
         .page-view {
@@ -199,13 +145,6 @@
         }
         ::-webkit-scrollbar-thumb:hover {
             background: #23201d;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: linear-gradient(180deg, #325187, #111b30);
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #1a2946;
         }
 
         /* Animated Dashed SVG Path for Journey */
@@ -455,12 +394,6 @@
                             <span>Contact</span>
                         </button>
                     </nav>
-
-                    <!-- Commanding Obsidian Charcoal & Champagne Gold Edit Button -->
-                    <button onclick="openCustomizer()" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#23201d] to-[#161412] hover:from-[#3c3832] hover:to-[#23201d] text-white text-xs font-semibold shadow-xs border border-[#dfcaa0]/65 transition-all active:scale-95 shrink-0" title="Personalize your portfolio">
-                        <i class="fa-solid fa-sliders text-[10px] text-[#f3ead8]"></i>
-                        <span class="hidden sm:inline">Edit</span>
-                    </button>
                 </div>
             </div>
         </div>
@@ -912,148 +845,6 @@
         </div>
     </div>
 
-    <!-- ==================== LIVE CUSTOMIZER / EDIT PROFILE MODAL ==================== -->
-    <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#181614]/45 backdrop-blur-sm">
-        <div class="glass-card bg-white/95 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-[#dedad2] relative">
-            <div class="flex items-center justify-between pb-4 border-b border-[#efede9] mb-6">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-[#efede9] text-[#23201d] flex items-center justify-center">
-                        <i class="fa-solid fa-wand-magic-sparkles"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-xl font-display font-bold text-[#181614]">Customize Your e-Portfolio</h3>
-                        <p class="text-xs text-stone-500">Changes update live and save automatically in your browser</p>
-                    </div>
-                </div>
-                <button onclick="closeCustomizer()" class="w-10 h-10 rounded-2xl bg-stone-100 hover:bg-[#161412] text-stone-600 hover:text-white flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <!-- Customizer Sub-tabs -->
-            <div class="flex gap-2 mb-6 bg-[#faf9f6] p-1.5 rounded-2xl">
-                <button onclick="switchCustomTab('profile')" id="ctab-profile" class="ctab-btn flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-[#23201d] shadow-xs">Profile & Home</button>
-                <button onclick="switchCustomTab('skills')" id="ctab-skills" class="ctab-btn flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600">Add Skill</button>
-                <button onclick="switchCustomTab('projects')" id="ctab-projects" class="ctab-btn flex-1 py-2 rounded-xl text-xs sm:text-sm font-semibold text-stone-600">Add Project</button>
-            </div>
-
-            <!-- Tab 1: Edit Profile -->
-            <form id="form-profile" onsubmit="saveProfileChanges(event)" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Your Name</label>
-                        <input type="text" id="input-name" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm" required>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Status Badge</label>
-                        <input type="text" id="input-status" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Tagline / Role</label>
-                    <input type="text" id="input-role" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm" required>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Location</label>
-                        <input type="text" id="input-location" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Email Address</label>
-                        <input type="email" id="input-email" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm">
-                    </div>
-                </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">LinkedIn URL</label>
-                        <input type="url" id="input-linkedin" placeholder="https://linkedin.com/in/yourprofile" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">GitHub URL</label>
-                        <input type="url" id="input-github" placeholder="https://github.com/yourusername" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Phone / WhatsApp</label>
-                    <input type="text" id="input-phone" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">About Me Bio</label>
-                    <textarea id="input-bio" rows="3" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm"></textarea>
-                </div>
-                <div>
-                    <div class="flex items-center justify-between mb-1">
-                        <label class="block text-xs font-bold text-stone-700">Profile Picture (Optional)</label>
-                        <button type="button" onclick="clearProfileImage()" class="text-xs font-semibold text-[#3c3832] hover:underline">Leave Frame Blank</button>
-                    </div>
-                    <input type="file" accept="image/*" onchange="handleImageUpload(event)" class="w-full text-xs text-stone-600 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-[#efede9] file:text-[#23201d] hover:file:bg-[#dedad2]">
-                </div>
-                <div class="flex items-center justify-between pt-4">
-                    <button type="button" onclick="resetPortfolio()" class="text-xs font-semibold text-rose-600 hover:underline">Reset to Default</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-[#3c3832] to-[#161412] text-white text-sm font-semibold shadow-md">Save Profile</button>
-                </div>
-            </form>
-
-            <!-- Tab 2: Add Skill -->
-            <form id="form-skills" onsubmit="addNewSkill(event)" class="space-y-4 hidden">
-                <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Skill Name</label>
-                    <input type="text" id="skill-name" placeholder="e.g. React.js, UI Animation, Python" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm" required>
-                </div>
-                <div class="grid grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Category</label>
-                        <select id="skill-category" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm bg-white">
-                            <option value="Technical">Technical</option>
-                            <option value="Design">Creative & Design</option>
-                            <option value="Tools">Tools & Platforms</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Proficiency (%)</label>
-                        <input type="number" id="skill-level" min="10" max="100" value="88" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm" required>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Short Note</label>
-                    <input type="text" id="skill-desc" placeholder="e.g. Building responsive interactive interfaces" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm" required>
-                </div>
-                <div class="flex justify-end pt-2">
-                    <button type="submit" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-[#3c3832] to-[#161412] text-white text-sm font-semibold shadow-md">Add Skill</button>
-                </div>
-            </form>
-
-            <!-- Tab 3: Add Project -->
-            <form id="form-projects" onsubmit="addNewProject(event)" class="space-y-4 hidden">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Project Title</label>
-                        <input type="text" id="proj-title" placeholder="e.g. SkyWave Weather App" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm" required>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Category</label>
-                        <select id="proj-category" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm bg-white">
-                            <option value="Web App">Web App</option>
-                            <option value="Design">UI/UX Design</option>
-                            <option value="Creative">Creative</option>
-                        </select>
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Project Description</label>
-                    <textarea id="proj-desc" rows="2" placeholder="Describe what you built and the problem it solved..." class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm" required></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Tags (comma separated)</label>
-                    <input type="text" id="proj-tags" placeholder="e.g. HTML, Tailwind, JavaScript, Figma" class="w-full px-4 py-2.5 rounded-xl border border-[#c4beb3] focus:border-[#3c3832] focus:outline-none text-sm" required>
-                </div>
-                <div class="flex justify-end pt-2">
-                    <button type="submit" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-[#3c3832] to-[#161412] text-white text-sm font-semibold shadow-md">Add Project</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
     <!-- ==================== TOAST NOTIFICATION ==================== -->
     <div id="toast" class="fixed bottom-6 right-6 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
         <div class="glass-card bg-[#161412]/95 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-medium border border-[#dfcaa0]/45">
@@ -1433,60 +1224,6 @@
             modal.classList.remove('flex');
         }
 
-        function openCustomizer() {
-            const p = portfolioData.profile;
-            document.getElementById('input-name').value = p.name;
-            document.getElementById('input-status').value = p.status;
-            document.getElementById('input-role').value = p.role;
-            document.getElementById('input-location').value = p.location;
-            document.getElementById('input-email').value = p.email;
-            document.getElementById('input-linkedin').value = p.linkedin || '';
-            document.getElementById('input-github').value = p.github || '';
-            document.getElementById('input-phone').value = p.phone || '';
-            document.getElementById('input-bio').value = p.bio;
-
-            const modal = document.getElementById('customizer-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeCustomizer() {
-            const modal = document.getElementById('customizer-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function switchCustomTab(tab) {
-            ['profile', 'skills', 'projects'].forEach(t => {
-                document.getElementById(`form-${t}`).classList.toggle('hidden', t !== tab);
-                const btn = document.getElementById(`ctab-${t}`);
-                if (t === tab) {
-                    btn.classList.add('bg-white', 'text-[#23201d]', 'shadow-xs');
-                    btn.classList.remove('text-stone-600');
-                } else {
-                    btn.classList.remove('bg-white', 'text-[#23201d]', 'shadow-xs');
-                    btn.classList.add('text-stone-600');
-                }
-            });
-        }
-
-        function saveProfileChanges(e) {
-            e.preventDefault();
-            portfolioData.profile.name = document.getElementById('input-name').value.trim();
-            portfolioData.profile.status = document.getElementById('input-status').value.trim();
-            portfolioData.profile.role = document.getElementById('input-role').value.trim();
-            portfolioData.profile.location = document.getElementById('input-location').value.trim();
-            portfolioData.profile.email = document.getElementById('input-email').value.trim();
-            portfolioData.profile.linkedin = document.getElementById('input-linkedin').value.trim();
-            portfolioData.profile.github = document.getElementById('input-github').value.trim();
-            portfolioData.profile.phone = document.getElementById('input-phone').value.trim();
-            portfolioData.profile.bio = document.getElementById('input-bio').value.trim();
-            saveData();
-            renderProfile();
-            closeCustomizer();
-            showToast('Profile details updated!');
-        }
-
         function handleImageUpload(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
@@ -1498,66 +1235,6 @@
                 showToast('Portrait photo updated!');
             };
             reader.readAsDataURL(file);
-        }
-
-        function clearProfileImage() {
-            portfolioData.profile.image = '';
-            saveData();
-            renderProfile();
-            showToast('Portrait frame reset to blank');
-        }
-
-        function addNewSkill(e) {
-            e.preventDefault();
-            const accents = ['from-[#575249] to-[#23201d]', 'from-[#23201d] to-[#161412]', 'from-[#dfcaa0] to-[#8f6f38]', 'from-[#3c3832] to-[#23201d]'];
-            portfolioData.skills.push({
-                name: document.getElementById('skill-name').value.trim(),
-                category: document.getElementById('skill-category').value,
-                level: Math.min(100, Math.max(10, parseInt(document.getElementById('skill-level').value, 10) || 85)),
-                icon: 'fa-sparkles',
-                accent: accents[portfolioData.skills.length % accents.length],
-                desc: document.getElementById('skill-desc').value.trim()
-            });
-            saveData();
-            renderSkills();
-            e.target.reset();
-            closeCustomizer();
-            navigateTo('skills');
-            showToast('New skill added!');
-        }
-
-        function addNewProject(e) {
-            e.preventDefault();
-            const gradients = [
-                'from-[#575249] via-[#23201d] to-[#161412]',
-                'from-[#23201d] via-[#161412] to-[#8f6f38]',
-                'from-[#3c3832] via-[#23201d] to-[#b89456]'
-            ];
-            const tags = document.getElementById('proj-tags').value.split(',').map(t => t.trim()).filter(Boolean);
-            portfolioData.projects.unshift({
-                id: Date.now(),
-                title: document.getElementById('proj-title').value.trim(),
-                category: document.getElementById('proj-category').value,
-                year: new Date().getFullYear().toString(),
-                icon: 'fa-rocket',
-                gradient: gradients[portfolioData.projects.length % gradients.length],
-                desc: document.getElementById('proj-desc').value.trim(),
-                tags: tags.length ? tags : ['Creative']
-            });
-            saveData();
-            renderProjects();
-            e.target.reset();
-            closeCustomizer();
-            navigateTo('projects');
-            showToast('New project added!');
-        }
-
-        function resetPortfolio() {
-            portfolioData = JSON.parse(JSON.stringify(defaultData));
-            localStorage.removeItem('blue_eportfolio_v3');
-            renderAll();
-            closeCustomizer();
-            showToast('Portfolio restored to default');
         }
 
         function handleContactSubmit(e) {
