@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>e-Portfolio — Khalisah Aqilah</title>
+    <title>Executive Leadership e-Portfolio — Khalisah Aqilah</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
@@ -502,7 +502,7 @@
                             KHALISAH AQILAH BINTI MOHD AMIN
                         </h1>
                         <p id="profile-role" class="text-base sm:text-lg font-semibold text-[#575249] mt-2.5">
-                            Computer Science (Data Engineering) Student
+                            Creative Technologist, UI/UX Designer & Digital Innovator
                         </p>
                     </div>
 
@@ -516,14 +516,12 @@
                                 About Me
                             </h2>
                             <span id="profile-location" class="text-xs font-semibold text-[#161412] bg-[#faf9f6] px-3 py-1 rounded-full border border-[#dedad2]">
-                                <i class="fa-solid fa-location-dot text-[#b89456] mr-1"></i> Johor, Malaysia
+                                <i class="fa-solid fa-location-dot text-[#b89456] mr-1"></i> Kuala Lumpur, Malaysia
                             </span>
                         </div>
 
                         <p id="profile-bio" class="text-stone-600 leading-relaxed text-base">
-                            I am KHALISAH AQILAH BINTI MOHD AMIN, and I am from Johor. I am currently pursuing a Bachelor's Degree in Computer Science (Data Engineering) with Honour at Universiti Teknologi Malaysia (UTM). 
-                            I would describe myself as a friendly, outgoing and curious person. I enjoy meeting new people, learning new things and challenging myself. I am also interested in technology, business and personal development.
-                            My goal is to gain more knowledge, improve my skills and become a successful data engineer. In the future, I also hope to start my own business and become a successful entrepreneur.
+                            I am KHALISAH AQILAH BINTI MOHD AMIN, a passionate creator who loves blending clean code with bright, human-centered design. Whether crafting interactive web applications, intuitive digital products, or engaging visual stories, I thrive on turning bold ideas into memorable experiences.
                         </p>
 
                         <!-- Executive Leadership Highlights Grid -->
@@ -613,6 +611,22 @@
                         <span class="bg-gradient-to-r from-[#3c3832] via-[#161412] to-[#8f6f38] bg-clip-text text-transparent">Projects</span>
                     </h1>
                 </div>
+
+                <!-- Project Filter Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="filterProjects('all')" class="project-filter-btn active px-4 py-2 rounded-2xl text-sm font-semibold bg-[#161412] text-white shadow-md shadow-[#161412]/15 transition-all">
+                        All
+                    </button>
+                    <button onclick="filterProjects('Web App')" class="project-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
+                        Web Apps
+                    </button>
+                    <button onclick="filterProjects('Design')" class="project-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
+                        UI/UX Design
+                    </button>
+                    <button onclick="filterProjects('Creative')" class="project-filter-btn px-4 py-2 rounded-2xl text-sm font-semibold bg-white/95 text-stone-700 hover:bg-[#faf9f6] hover:text-[#161412] border border-[#dedad2] transition-all">
+                        Creative
+                    </button>
+                </div>
             </div>
 
             <!-- Projects Grid (Compact, Smaller Animated Boxes) -->
@@ -639,7 +653,7 @@
                 <!-- Journey Chapter Filter Pills -->
                 <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
                     <button onclick="filterJourney('all')" class="journey-filter-btn active px-4 py-1.5 rounded-full text-xs font-bold bg-[#161412] text-white shadow-sm transition-all">
-                        All
+                        All Chapters
                     </button>
                     <button onclick="filterJourney('Career')" class="journey-filter-btn px-4 py-1.5 rounded-full text-xs font-bold bg-white/95 text-[#23201d] border border-[#c4beb3] hover:bg-[#faf9f6] transition-all">
                         <i class="fa-solid fa-briefcase mr-1"></i> Career
@@ -709,7 +723,7 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold uppercase tracking-wider text-[#3c3832]">Email Address</p>
-                            <p id="contact-email-text" class="text-sm font-bold text-[#181614] truncate">khalisahamin07@gmail.com</p>
+                            <p id="contact-email-text" class="text-sm font-bold text-[#181614] truncate">khalisah.aqilah@portfolio.com</p>
                         </div>
                         <button onclick="copyEmail()" class="px-3 py-1.5 rounded-xl bg-[#faf9f6] hover:bg-[#161412] text-[#161412] hover:text-white text-xs font-semibold border border-[#dedad2] transition-colors">
                             Copy
@@ -723,7 +737,7 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold uppercase tracking-wider text-[#23201d]">Phone / WhatsApp</p>
-                            <p id="contact-phone-text" class="text-sm font-bold text-[#181614]">+60 13-205 9649</p>
+                            <p id="contact-phone-text" class="text-sm font-bold text-[#181614]">+60 12-345 6789</p>
                         </div>
                     </div>
 
@@ -734,7 +748,7 @@
                         </div>
                         <div class="min-w-0 flex-1">
                             <p class="text-xs font-bold uppercase tracking-wider text-[#8f6f38]">Location</p>
-                            <p id="contact-location-text" class="text-sm font-bold text-[#181614]">Johor, Malaysia</p>
+                            <p id="contact-location-text" class="text-sm font-bold text-[#181614]">Kuala Lumpur, Malaysia</p>
                         </div>
                     </div>
 
@@ -742,11 +756,11 @@
                     <div class="glass-card rounded-3xl p-6 space-y-3">
                         <p class="text-xs font-bold uppercase tracking-wider text-stone-500">Professional Profiles</p>
                         <div class="grid grid-cols-2 gap-3">
-                            <a id="contact-linkedin-link" href="https://www.linkedin.com/in/khalisah-aqilah-404315410" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#0A66C2]/10 hover:bg-[#0A66C2] text-[#0A66C2] hover:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all border border-[#0A66C2]/20">
+                            <a id="contact-linkedin-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#0A66C2]/10 hover:bg-[#0A66C2] text-[#0A66C2] hover:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all border border-[#0A66C2]/20">
                                 <i class="fa-brands fa-linkedin text-lg"></i>
                                 <span>LinkedIn</span>
                             </a>
-                            <a id="contact-github-link" href="https://github.com/khalisah-aqilah" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#161412]/10 hover:bg-[#161412] text-[#161412] hover:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all border border-[#161412]/15">
+                            <a id="contact-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="p-3.5 rounded-2xl bg-[#161412]/10 hover:bg-[#161412] text-[#161412] hover:text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all border border-[#161412]/15">
                                 <i class="fa-brands fa-github text-lg"></i>
                                 <span>GitHub</span>
                             </a>
@@ -794,16 +808,16 @@
     <!-- ==================== FOOTER ==================== -->
     <footer class="border-t border-[#dedad2] bg-white/90 backdrop-blur-md py-6 text-center text-xs text-stone-600">
         <div class="flex items-center justify-center gap-4 mb-2">
-            <a id="footer-linkedin-link" href="https://www.linkedin.com/in/khalisah-aqilah-404315410" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-[#0A66C2] font-semibold transition-colors flex items-center gap-1">
+            <a id="footer-linkedin-link" href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-[#0A66C2] font-semibold transition-colors flex items-center gap-1">
                 <i class="fa-brands fa-linkedin"></i> LinkedIn
             </a>
             <span class="text-stone-300">•</span>
-            <a id="footer-github-link" href="https://github.com/khalisah-aqilah" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-[#161412] font-semibold transition-colors flex items-center gap-1">
+            <a id="footer-github-link" href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-stone-600 hover:text-[#161412] font-semibold transition-colors flex items-center gap-1">
                 <i class="fa-brands fa-github"></i> GitHub
             </a>
         </div>
         <p class="font-bold text-[#181614]">KHALISAH AQILAH BINTI MOHD AMIN</p>
-        <p class="mt-0.5 text-[#575249] font-medium">e-Portfolio • Crafted with timeless confidence, clarity & trust</p>
+        <p class="mt-0.5 text-[#575249] font-medium">Executive Leadership e-Portfolio • Crafted with timeless confidence, clarity & trust</p>
     </footer>
 
     <!-- ==================== PROJECT DETAILS MODAL ==================== -->
@@ -845,14 +859,14 @@
         const defaultData = {
             profile: {
                 name: "KHALISAH AQILAH BINTI MOHD AMIN",
-                role: "Computer Science (Data Engineering) Student",
+                role: "Creative Technologist, UI/UX Designer & Digital Innovator",
                 status: "Open to Opportunities",
-                location: "Johor, Malaysia",
-                email: "khalisahamin07@gmail.com",
-                linkedin: "https://www.linkedin.com/in/khalisah-aqilah-404315410m",
-                github: "https://github.com/khalisah-aqilah",
-                phone: "+60 13-205 9649",
-                bio: "I am KHALISAH AQILAH BINTI MOHD AMIN, and I am from Johor. I am currently pursuing a Bachelor's Degree in Computer Science (Data Engineering) at Universiti Teknologi Malaysia (UTM). I would describe myself as a friendly, outgoing and curious person. I enjoy meeting new people, learning new things and challenging myself. I am also interested in technology, business and personal development. My goal is to gain more knowledge, improve my skills and become a successful data engineer. In the future, I also hope to start my own business and become a successful entrepreneur.",
+                location: "Kuala Lumpur, Malaysia",
+                email: "khalisah.aqilah@portfolio.com",
+                linkedin: "https://www.linkedin.com",
+                github: "https://github.com",
+                phone: "+60 12-345 6789",
+                bio: "I am KHALISAH AQILAH BINTI MOHD AMIN, a passionate creator who loves blending clean code with bright, human-centered design. Whether crafting interactive web applications, intuitive digital products, or engaging visual stories, I thrive on turning bold ideas into memorable experiences.",
                 image: "" // Left blank by default as requested
             },
             skills: [
@@ -866,34 +880,38 @@
             projects: [
                 {
                     id: 1,
-                    title: "Industry Talk 1",
+                    title: "AzureFlow Analytics Dashboard",
+                    category: "Web App",
                     year: "2026",
                     icon: "fa-chart-line",
                     gradient: "from-[#575249] via-[#23201d] to-[#161412]",
-                    desc: "",
-                    tags: ["Creative Thinking"]
+                    desc: "A refined, real-time data visualization platform featuring interactive charts, live team metrics, and customizable glassmorphic widgets.",
+                    tags: ["JavaScript", "Tailwind CSS", "D3.js", "REST API"]
                 },
                 {
                     id: 2,
                     title: "Lumina Creative Studio Brand",
-                    year: "2026",
+                    category: "Design",
+                    year: "2025",
                     icon: "fa-palette",
                     gradient: "from-[#23201d] via-[#161412] to-[#8f6f38]",
-                    desc: "",
-                    tags: ["Google Vids"]
+                    desc: "Complete visual identity, interactive website prototype, and component design system crafted for a digital innovation agency.",
+                    tags: ["UI/UX", "Figma", "Brand Identity", "Motion"]
                 },
                 {
                     id: 3,
-                    title: "Industry Talk 2",
-                    year: "2026",
+                    title: "SkyPulse Sound & Mood Visualizer",
+                    category: "Creative",
+                    year: "2025",
                     icon: "fa-wave-square",
                     gradient: "from-[#3c3832] via-[#23201d] to-[#b89456]",
-                    desc: "",
-                    tags: ["Academic Writing"]
+                    desc: "An interactive browser-based generative art experience that transforms ambient audio frequencies into calm geometric waves.",
+                    tags: ["HTML5 Canvas", "Web Audio API", "Creative Coding"]
                 }
             ],
             journey: [
                 {
+                    chapter: "Chapter 04",
                     year: "2025 — Present",
                     title: "Lead Creative Developer",
                     org: "BlueHorizon Digital Studio",
@@ -904,6 +922,7 @@
                     desc: "Spearheading interactive web experiences, mentoring junior designers, and building scalable frontend architectures for global clients."
                 },
                 {
+                    chapter: "Chapter 03",
                     year: "2023 — 2025",
                     title: "Frontend & UI/UX Engineer",
                     org: "NovaTech Solutions",
@@ -914,6 +933,7 @@
                     desc: "Designed and shipped 15+ responsive web applications, elevating usability and accessibility through human-centered design systems."
                 },
                 {
+                    chapter: "Chapter 02",
                     year: "2022",
                     title: "National Innovation Hackathon Winner",
                     org: "1st Place — Best User Experience",
@@ -924,6 +944,7 @@
                     desc: "Built an accessible smart-city navigation prototype in 48 hours, winning top honors for visual clarity and real-time usability."
                 },
                 {
+                    chapter: "Chapter 01",
                     year: "2019 — 2023",
                     title: "B.Sc. (Hons) in Computer Science & Interactive Media",
                     org: "University of Technology",
