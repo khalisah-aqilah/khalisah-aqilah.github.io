@@ -245,6 +245,7 @@
             transform-style: preserve-3d;
             position: relative;
             z-index: 1;
+            cursor: pointer;
         }
         .project-box-motion:hover {
             transform: translateY(-14px) translateZ(34px) scale(1.06);
@@ -878,7 +879,7 @@
                 ================================================================== -->
                 <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <!-- Project 1 -->
-                    <article class="glass-card project-box-motion rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="group block glass-card project-box-motion rounded-3xl p-6 flex flex-col justify-between space-y-5 focus:outline-none focus:ring-2 focus:ring-[#b89456]">
                         <div class="space-y-4">
                             <div class="flex items-center justify-between">
                             </div>
@@ -894,12 +895,12 @@
                                 <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">Academic Writing</span>
                                 <span class="px-2.5 py-1 rounded-lg bg-[#faf9f6] border border-[#dedad2] text-[11px] font-semibold">Assignment</span>
                             </div>
-                            <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#161412] hover:text-[#8f6f38] transition-colors">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-[#161412] group-hover:text-[#8f6f38] transition-colors">
                                 <span>View Case Study</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
-                            </a>
+                            </span>
                         </div>
-                    </article>
+                    </a>
 
                     <!-- Project 2 -->
                     <article class="glass-card project-box-motion rounded-3xl p-6 flex flex-col justify-between space-y-5">
